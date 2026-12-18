@@ -31,7 +31,7 @@ No cookies, no tracking, no analytics.
 Your colour mode is kept only in your own browser. Folder checks never leave
 your computer.
 
-Only when you press “Check repository” on the tools page does your browser ask
+Only when you press “Check repository” on the start page does your browser ask
 GitHub (api.github.com, raw.githubusercontent.com) for that repository's
 files. GitHub then sees your IP address. Don't press it, and nothing is sent.
 

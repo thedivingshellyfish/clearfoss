@@ -1,10 +1,15 @@
-{{- /* ClearFOSS :: header.html -- logo, main menu, language links and colour mode buttons.
+{{- /* ClearFOSS :: header.html -- logo, menu, language links and colour mode buttons.
   EN/DE are links to the same page in the other language, styled like a switch. */ -}}
 <header class="top band">
   <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ partial "t" "home" }}">
     <img src="{{ "img/logo-on-dark.svg" | relURL }}" alt="" width="32" height="32">
     <span>Clear<b>FOSS</b></span></a>
   <nav class="scroll" aria-label="{{ partial "t" "nav.label" }}">
+    {{- /* On the start page "#prompt", elsewhere the start page's address + "#prompt". */}}
+    {{- $home := cond .IsHome "" site.Home.RelPermalink }}
+    {{- range slice "criteria" "prompt" "badge" "check" }}
+    <a href="{{ $home }}#{{ . }}">{{ partial "t" (printf "nav.%s" .) }}</a>
+    {{- end }}
     {{- range site.Menus.main }}
     <a href="{{ .URL }}"
       {{- if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>

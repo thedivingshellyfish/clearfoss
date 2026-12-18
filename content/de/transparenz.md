@@ -32,7 +32,7 @@ ihr. Keine Cookies, kein Tracking, keine Statistik.
 Dein Farbmodus wird nur in deinem eigenen Browser gespeichert.
 Ordner-Prüfungen verlassen deinen Rechner nie.
 
-Nur wenn du auf der Werkzeug-Seite „Repository prüfen“ drückst, fragt dein
+Nur wenn du auf der Startseite „Repository prüfen“ drückst, fragt dein
 Browser GitHub (api.github.com, raw.githubusercontent.com) nach den Dateien
 dieses Repositorys. GitHub sieht dann deine IP-Adresse. Drückst du nicht,
 wird nichts gesendet.

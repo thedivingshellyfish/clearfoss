@@ -1,17 +1,29 @@
-{{- /* ClearFOSS :: criteria.html -- the eight criteria as open/close boxes, each with
-  rule, reason and a hard-to-read and a better example. Data in data/criteria/. */ -}}
+{{- /* ClearFOSS :: criteria.html -- the eight criteria: a list of buttons on the left,
+  rule, reason and examples on the right. Data in data/criteria/.
+  All panels are on the page; js/criteria.js shows one at a time. */ -}}
+{{- $criteria := index site.Data.criteria site.Language.Lang }}
 <div class="crit">
-  {{- range index site.Data.criteria site.Language.Lang }}
-  <details>
-    <summary><b>{{ .id }}</b> <span>{{ .name }}</span></summary>
-    <p><b>{{ .rec }}</b></p>
-    <p>{{ .why }}</p>
-    <div class="pair">
-      <div><b>{{ partial "t" "crit.bad" }}</b>
-        <pre tabindex="0"><code>{{ .bad }}</code></pre></div>
-      <div><b>{{ partial "t" "crit.good" }}</b>
-        <pre tabindex="0"><code>{{ .good }}</code></pre></div>
-    </div>
-  </details>
-  {{- end }}
+  <div class="crit-list" role="group" aria-label="{{ partial "t" "crit.label" }}">
+    {{- range $i, $c := $criteria }}
+    <button type="button" aria-pressed="{{ eq $i 0 }}" aria-controls="crit-{{ $i }}">
+      <b>{{ $c.id }}</b><span>{{ $c.name }}</span></button>
+    {{- end }}
+  </div>
+  <div class="crit-detail" aria-live="polite">
+    {{- range $i, $c := $criteria }}
+    <article id="crit-{{ $i }}">
+      <h3>{{ $c.id }} {{ $c.name }}</h3>
+      <p><b>{{ $c.rec }}</b></p>
+      <p>{{ $c.why }}</p>
+      <div class="pair">
+        <div><b>{{ partial "t" "crit.bad" }}</b>
+          <pre tabindex="0"><code>{{ $c.bad }}</code></pre></div>
+        <div><b>{{ partial "t" "crit.good" }}</b>
+          <pre tabindex="0"><code>{{ $c.good }}</code></pre></div>
+      </div>
+    </article>
+    {{- end }}
+  </div>
 </div>
+<p><a href="{{ (site.GetPage "/guidelines" | default (site.GetPage "/leitfaden")).RelPermalink }}">
+  {{- partial "t" "crit.more" }}</a></p>

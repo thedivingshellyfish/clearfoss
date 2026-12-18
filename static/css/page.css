@@ -1,19 +1,21 @@
-/* ClearFOSS :: page.css -- look of the criteria boxes, text pages, table of contents,
-   the tools menu and the footer links. */
+/* ClearFOSS :: page.css -- look of the criteria list, text pages, table of contents
+   and the footer links. */
 
-/* Criteria on the start page: boxes that open on click, two columns when there is room. */
-.crit { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
-  align-items: start; margin-bottom: 28px; }
-.crit details { border: 1.5px solid var(--line); border-radius: 10px; padding: 0 16px; }
-.crit details[open] { border-left: 4px solid var(--accent); padding-bottom: 12px; }
-.crit summary { cursor: pointer; padding: 12px 0; display: flex; gap: 10px; min-height: 44px;
-  font-weight: 700; }
-.crit summary b { color: var(--teal); min-width: 3.6em; }
+/* Criteria on the start page: list on the left, rule and examples on the right. */
+.crit { display: grid; gap: 24px; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+  margin-bottom: 16px; }
+.crit-list { display: grid; gap: 6px; align-content: start; }
+.crit-list button { text-align: left; border-color: var(--line); display: flex; gap: 10px; }
+.crit-list b { color: var(--teal); min-width: 3.6em; }
+.crit-list button[aria-pressed=true] b { color: var(--bg); }
+.crit-detail { border-left: 4px solid var(--accent); padding-left: 24px; }
+.crit-detail article + article { margin-top: 24px; }
+/* Narrow screens: the list above, the example below. */
+@media (max-width: 820px) {
+  .crit { grid-template-columns: minmax(0, 1fr); }
+}
 .pair { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
 .pair pre { background: var(--code); padding: 12px; border-radius: 8px; margin: 6px 0 0; }
-/* A second button on a light band: outlined in teal. */
-.ghost-light { background: none; color: var(--teal); border: 2px solid var(--teal); }
-
 /* Text pages from Markdown: one reading column in the middle of the page,
    tables that scroll on phones. The side padding of .band stays outside it. */
 .prose { box-sizing: content-box; max-width: 48rem; margin-inline: auto;
@@ -37,23 +39,6 @@
 .toc ul { margin: 0; padding-left: 20px; }
 .toc ul ul { display: none; }
 .toc li { margin: 4px 0; }
-
-/* Tools page: a menu of its three parts, right under the header. It stays at
-   the top (see .masthead), and marks the part in view (js/subnav.js). */
-.subnav { display: flex; justify-content: center; gap: 8px; padding-block: 8px;
-  background: var(--bg); border-bottom: 1px solid var(--line); }
-.subnav a { color: var(--teal); padding: 10px 16px; border-radius: 8px; font-weight: 700;
-  text-decoration: none; border: 2px solid transparent; }
-.subnav a:hover { border-color: var(--line); }
-.subnav a[aria-current=true] { background: var(--teal); color: var(--bg); }
-/* Jumps to a part land below header and menu, not hidden behind them. */
-html:has(.subnav) { scroll-padding-top: 140px; }
-@media (max-width: 700px) {
-  .subnav { position: sticky; top: 0; z-index: 5; }
-  html:has(.subnav) { scroll-padding-top: 70px; }
-}
-/* Tools page: each part starts with a centred heading and lead. */
-.tools-part > h2, .tools-part > .lead { margin-inline: auto; text-align: center; }
 
 /* Footer links: white on the dark band. */
 .foot nav { display: block; color: #d5ecea; margin-bottom: 8px; }

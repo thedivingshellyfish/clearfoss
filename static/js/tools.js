@@ -1,4 +1,4 @@
-// ClearFOSS :: tools.js -- starts the tools page: prompt, badge, self-check and scan.
+// ClearFOSS :: tools.js -- starts the tools on the start page: prompt, badge, self-check, scan.
 import { initI18n } from "./i18n.js";
 import { initPrompt } from "./prompt.js";
 import { initBadge } from "./badge.js";

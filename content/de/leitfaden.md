@@ -67,7 +67,7 @@ wenn eine Stufe nicht mehr erfüllt ist.
 ## Mit einem KI-Assistenten bauen
 
 Der ClearFOSS-Systemprompt gibt KI-Assistenten die acht Regeln, bevor sie
-Code schreiben. Auf der [Werkzeug-Seite](werkzeuge.html) kannst du ihn mit den
+Code schreiben. Auf der [Startseite](index.html#prompt) kannst du ihn mit den
 Werten deines Projekts füllen, auf Deutsch oder Englisch, wahlweise mit den
 Glass-Box-Regeln für Impressum, Lizenzen, KI-Offenlegung und Datenschutz.
 Speichere ihn dort, wo dein Werkzeug Anweisungen liest, zum Beispiel in
@@ -75,6 +75,6 @@ Speichere ihn dort, wo dein Werkzeug Anweisungen liest, zum Beispiel in
 
 ## Prüfen
 
-Die [Werkzeug-Seite](werkzeuge.html) prüft ein öffentliches GitHub-Repository
-oder einen Ordner auf deinem Rechner, direkt im Browser. Das Ergebnis ist
+Die [Prüfung auf der Startseite](index.html#check) nimmt sich ein öffentliches
+GitHub-Repository oder einen Ordner auf deinem Rechner vor, direkt im Browser. Das Ergebnis ist
 eine erste Schätzung, kein Audit: RC-2 und RC-4 kann nur ein Mensch beurteilen.

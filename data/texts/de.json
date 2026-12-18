@@ -28,7 +28,7 @@
     "RC-6: sagt, was rein- und rausgeht"
   ],
   "crit.title": "Acht Prüfungen, eine Frage: Kann eine neue Person diesem Code folgen?",
-  "crit.lead": "Alle Zahlen sind Empfehlungen. Jedes Projekt legt eigene Werte fest. Öffne ein Kriterium, um ein Beispiel zu sehen.",
+  "crit.lead": "Alle Zahlen sind Empfehlungen. Jedes Projekt legt eigene Werte fest. Wähle ein Kriterium, um ein Beispiel zu sehen.",
   "crit.bad": "Schwer lesbar",
   "crit.good": "Besser",
   "prompt.title": "Gib deinem KI-Assistenten die Regeln, bevor er Code schreibt",
@@ -118,7 +118,7 @@
   "next.open": "Nächster Schritt: Mach {rc} ganz grün für Exemplary.",
   "next.setup": "Nächster Schritt: Schreib eine READABILITY.md und gib deinem KI-Assistenten den Prompt.",
   "foot.line": "ClearFOSS v1.0 · Dezember 2026 · Frei nutzbar, anpassbar und teilbar.",
-  "foot.rules": "Diese Seite hält sich an ihre eigenen Regeln: HTML-Vorlagen, CSS und JavaScript liegen in getrennten Dateien, Texte und Beispiele in Datendateien, und jede Datei hat einen Kopfkommentar. Der Knopf „Diese Website prüfen“ auf der Werkzeug-Seite zeigt das Ergebnis.",
+  "foot.rules": "Diese Seite hält sich an ihre eigenen Regeln: HTML-Vorlagen, CSS und JavaScript liegen in getrennten Dateien, Texte und Beispiele in Datendateien, und jede Datei hat einen Kopfkommentar. Der Knopf „Diese Website prüfen“ auf der Startseite zeigt das Ergebnis.",
   "foot.a11y": "Gebaut nach WCAG 2.0 Stufe AA: Bedienung per Tastatur, sichtbarer Fokus, Textalternativen, ausreichender Kontrast.",
   "theme.label": "Farbmodus",
   "theme.light": "Heller Modus",
@@ -150,7 +150,7 @@
   "home": "ClearFOSS-Startseite",
   "foot.label": "Fußzeile",
   "crit.more": "Den ganzen Leitfaden lesen",
-  "tools.more": "Werkzeuge ausprobieren",
-  "nav.tools": "Auf dieser Seite",
-  "toc": "Inhalt"
+  "toc": "Inhalt",
+  "nav.criteria": "Kriterien",
+  "crit.label": "Kriterien"
 }

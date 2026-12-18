@@ -9,7 +9,7 @@
 
 # baseURL "/" + relativeURLs: every link is written relative, so the site works
 # under /clearfoss/ on GitHub Pages, in a fork and as a single folder.
-# uglyURLs: pages are files like tools.html, so any plain file host can serve them.
+# uglyURLs: pages are files like guidelines.html, so any plain file host can serve them.
 baseURL = "/"
 relativeURLs = true
 uglyURLs = true
@@ -54,10 +54,6 @@ reflection. Teal and white, with a magnifying-glass logo."""
   pageRef = "/guidelines"
   weight = 10
 [[languages.en.menus.main]]
-  name = "Tools"
-  pageRef = "/tools"
-  weight = 20
-[[languages.en.menus.main]]
   name = "Transparency"
   pageRef = "/transparency"
   weight = 30
@@ -74,10 +70,6 @@ reflection. Teal and white, with a magnifying-glass logo."""
   name = "Leitfaden"
   pageRef = "/leitfaden"
   weight = 10
-[[languages.de.menus.main]]
-  name = "Werkzeuge"
-  pageRef = "/werkzeuge"
-  weight = 20
 [[languages.de.menus.main]]
   name = "Transparenz"
   pageRef = "/transparenz"

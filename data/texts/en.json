@@ -28,7 +28,7 @@
     "RC-6: says what goes in and out"
   ],
   "crit.title": "Eight checks, one question: can a newcomer follow this code?",
-  "crit.lead": "All numbers are recommendations. Each project writes down its own values. Open a criterion to see an example.",
+  "crit.lead": "All numbers are recommendations. Each project writes down its own values. Pick a criterion to see an example.",
   "crit.bad": "Hard to read",
   "crit.good": "Better",
   "prompt.title": "Give your AI assistant the rules before it writes code",
@@ -118,7 +118,7 @@
   "next.open": "Next step: make {rc} fully green for exemplary.",
   "next.setup": "Next step: write a READABILITY.md and give your AI assistant the prompt.",
   "foot.line": "ClearFOSS v1.0 · December 2026 · Free to use, adapt and share.",
-  "foot.rules": "This site follows its own rules: HTML templates, CSS and JavaScript live in separate files, texts and examples in data files, and every file has a header comment. The “Check this website” button on the tools page shows the result.",
+  "foot.rules": "This site follows its own rules: HTML templates, CSS and JavaScript live in separate files, texts and examples in data files, and every file has a header comment. The “Check this website” button on the start page shows the result.",
   "foot.a11y": "Built to meet WCAG 2.0 level AA: keyboard use, visible focus, text alternatives, enough contrast.",
   "theme.label": "Colour mode",
   "theme.light": "Light mode",
@@ -150,7 +150,7 @@
   "home": "ClearFOSS home page",
   "foot.label": "Footer",
   "crit.more": "Read the full guidelines",
-  "tools.more": "Try the tools",
-  "nav.tools": "On this page",
-  "toc": "Contents"
+  "toc": "Contents",
+  "nav.criteria": "Criteria",
+  "crit.label": "Criteria"
 }
