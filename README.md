@@ -34,6 +34,10 @@ Then open <http://localhost:8000>. On GitHub, the workflow in
 `.github/workflows/pages.yml` publishes the site to GitHub Pages on every push to
 `main` (enable it once under *Settings › Pages › Source: GitHub Actions*).
 
+On a phone, the site can be added to the home screen (*Add to home screen* or
+*Install app*). It then opens in its own window with the ClearFOSS icon.
+It needs a connection: there is no offline mode.
+
 ## Free and private
 
 - ClearFOSS is **free to use**, without a paywall, account or sign-up.
@@ -55,7 +59,8 @@ Then open <http://localhost:8000>. On GitHub, the workflow in
 |---|---|
 | `index.html`, `css/`, `js/` | the website (no build step, no frameworks) |
 | `i18n/`, `data/`, `templates/` | texts in English and German, examples, prompt templates |
-| `img/`, `fonts/`, `brand/` | logo, badges, icons, fonts, brand preview |
+| `img/`, `fonts/`, `brand/` | logo, badges, app icons, fonts, brand preview |
+| `site.webmanifest` | name, colours and icons for installing the site as a web app |
 | `docs/readable-code-audit.md` | the ClearFOSS guidelines and audit |
 | `READABILITY.md` | this project's own ClearFOSS values and exceptions |
 | `GLASSBOX.md`, `AI_DISCLOSURE.md` | Glass Box self-assessment and AI disclosure |
