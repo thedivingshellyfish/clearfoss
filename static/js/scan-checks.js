@@ -21,11 +21,24 @@ function braceDepth(lines) {
   return Math.max(0, deepest - 1);
 }
 
-// Python: deepest indentation level, minus one for the def line.
+// Python: how many if/for/while/with/try blocks sit inside each other within one def.
+// Lines inside open brackets continue the line above and are skipped.
 function indentDepth(lines) {
-  const indents = lines.map((line) => line.match(/^ */)[0].length).filter((n) => n > 0);
-  if (!indents.length) return 0;
-  return Math.max(0, Math.max(...indents) / Math.min(...indents) - 1);
+  const stack = [];
+  let open = 0, deepest = 0;
+  for (const line of lines) {
+    const code = stripStrings(line).replace(/#.*$/, "");
+    const continued = open > 0;
+    open = Math.max(0, open + (code.match(/[([{]/g) ?? []).length - (code.match(/[)\]}]/g) ?? []).length);
+    if (continued || !code.trim()) continue;
+    const indent = line.match(/^\s*/)[0].length;
+    while (stack.length && stack[stack.length - 1].indent >= indent) stack.pop();
+    if (!/:\s*$/.test(code)) continue;
+    stack.push({ indent, def: /^\s*(async\s+)?(def|class)\b/.test(code) });
+    const lastDef = stack.map((entry) => entry.def).lastIndexOf(true);
+    deepest = Math.max(deepest, stack.length - 1 - lastDef);
+  }
+  return deepest;
 }
 
 // RC-1: deepest nesting inside a function, or 0 for file types we do not measure.
@@ -36,17 +49,18 @@ function nestingDepth(text, kinds, type) {
   return 0;
 }
 
-// RC-2: names that say nothing, such as tmp, data2, x1, proc2.
-const vagueWords = "tmp\\d*|temp\\d*|foo|bar|baz|data\\d+|x\\d+|proc\\d+|func\\d+|stuff";
+// RC-2: names that say nothing, such as tmp, data2, proc2.
+// "tmp" for a temporary file or folder (tempfile, mktemp) is a clear name and is not counted.
+const vagueWords = "tmp\\d*|temp\\d*|foo|bar|baz|data\\d+|proc\\d+|func\\d+|stuff";
 const vagueNames = [
   new RegExp(`\\b(?:let|const|var|def|function)\\s+(${vagueWords})\\b`, "g"),
-  new RegExp(`^\\s*(${vagueWords})\\s*(<-|=)[^=]`, "gm"),
+  new RegExp(`^\\s*(${vagueWords})\\s*(<-|=)(?![=]|[^\\n]*(tempfile|mktemp|TemporaryDirectory|tempdir))`, "gm"),
 ];
 
 // RC-5: inline CSS and JavaScript in HTML (automatic), HTML inside code strings (hint only).
 const inlinePatterns = [
   /<style[\s>]/gi, /\sstyle\s*=\s*["']/gi,
-  /<script\b(?![^>]*\bsrc=)[^>]*>/gi, /\son[a-z]+\s*=\s*["']/gi,
+  /<script\b(?![^>]*\b(src=|type=["']application\/(ld\+)?json))[^>]*>/gi, /\son[a-z]+\s*=\s*["']/gi,
 ];
 const htmlInStrings = [/["'`]\s*<(div|span|p|a|b|ul|li|table|tr|td|h[1-6]|button|img)\b/gi];
 
@@ -56,7 +70,7 @@ const assetPatterns = [/<svg[\s>]/gi, /\bd="M[\d\s.,-]/g, /base64,[A-Za-z0-9+/]{
 // RC-7: barriers that show in the HTML itself: page without language,
 // image without alt text, tabindex that changes the natural order.
 const barrierPatterns = [
-  /<html(?![^>]*\blang=)[^>]*>/gi, /<img(?![^>]*\balt=)[^>]*>/gi, /tabindex="[1-9]/gi,
+  /<html(?=[\s>])(?![^>]*\blang\b)[^>]*>/gi, /<img(?![^>]*\balt=)[^>]*>/gi, /tabindex="[1-9]/gi,
 ];
 
 // RC-6: top-level function definitions in common languages.
@@ -94,8 +108,10 @@ export function analyzeFile(path, text, type, limits) {
     htmlStrings: type.markup ? 0 : countAll(text, htmlInStrings),
     markup: Boolean(type.markup),
     barriers: type.markup ? countAll(text, barrierPatterns) : 0,
-    assets: countAll(text, assetPatterns),
-    longLines: countLongLines(text, limits.width),
+    // SVG in an HTML or SVG file is ordinary markup; in code it is a pasted asset.
+    assets: countAll(text, type.markup ? assetPatterns.slice(2) : assetPatterns),
+    // Long lines only count in code: markup and stylesheets wrap on their own.
+    longLines: type.markup || type.style ? 0 : countLongLines(text, limits.width),
     header: hasHeaderComment(text, kinds),
     functions: functionComments(text, kinds),
   };

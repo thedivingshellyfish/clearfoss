@@ -35,22 +35,29 @@ export function rateProject(files, limits) {
   const headShare = percent(files.filter((file) => file.header).length, total);
   const fnShare = percent(sum(files, (file) => file.functions.commented), functions);
   const longShare = percent(longLines, codeLines);
+  // Shares instead of raw counts, so a big project is not judged harder than a small one.
+  const assetShare = percent(files.filter((file) => file.assets > 0).length, total);
   const rc5aLight = assets === 0 && longShare <= 1 ? "g"
-    : assets <= 3 && longShare <= 5 ? "y" : "r";
+    : assetShare <= 5 && longShare <= 5 ? "y" : "r";
+  const vague = sum(files, (f) => f.vagueNames);
+  const vagueShare = percent(files.filter((f) => f.vagueNames > 0).length, total);
+  const pages = files.filter((f) => f.markup);
+  const inline = sum(files, (f) => f.inline);
+  const inlineShare = pages.length ? percent(pages.filter((f) => f.inline > 0).length, pages.length) : 0;
   const rc6Light = headShare >= 90 && fnShare >= 70 ? "g"
     : headShare >= 60 && fnShare >= 40 ? "y" : "r";
   return [
     { id: "rc1", light: lightBelow(percent(deep.length, total), 0, 10),
       values: { n: deep.length, total, limit: limits.nesting },
       where: worst(deep, (f) => f.nesting) },
-    { id: "rc2", light: lightBelow(sum(files, (f) => f.vagueNames), 0, 5),
-      values: { n: sum(files, (f) => f.vagueNames) }, where: worst(files, (f) => f.vagueNames) },
+    { id: "rc2", light: lightBelow(vagueShare, 0, 10),
+      values: { n: vague }, where: worst(files, (f) => f.vagueNames) },
     { id: "rc3", light: lightAbove(percent(short.length, total), 75, 60),
       values: { share: percent(short.length, total), limit: limits.lines },
       where: worst(files.filter((f) => f.codeLines > limits.lines), (f) => f.codeLines) },
     { id: "rc4", light: "w", values: {}, where: [] },
-    { id: "rc5", light: lightBelow(sum(files, (f) => f.inline), 0, 3),
-      values: { n: sum(files, (f) => f.inline), hints: sum(files, (f) => f.htmlStrings) },
+    { id: "rc5", light: lightBelow(inlineShare, 0, 10),
+      values: { n: inline, hints: sum(files, (f) => f.htmlStrings) },
       where: worst(files, (f) => f.inline + f.htmlStrings) },
     { id: "rc5a", light: rc5aLight, values: { n: assets, long: longLines, width: limits.width },
       where: worst(files, (f) => f.assets * 100 + f.longLines) },

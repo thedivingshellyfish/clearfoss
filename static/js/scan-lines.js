@@ -9,7 +9,7 @@ const markup = (comment) => ({ comment, nest: null, markup: true });
 export const fileTypes = {
   js: slash, mjs: slash, cjs: slash, jsx: slash, ts: slash, tsx: slash, java: slash, c: slash,
   h: slash, cpp: slash, cs: slash, go: slash, rs: slash, php: slash, swift: slash, kt: slash,
-  css: { comment: "/*", nest: null }, scss: slash,
+  css: { comment: "/*", nest: null, style: true }, scss: { ...slash, style: true },
   py: { comment: "#", nest: "indent" }, r: { comment: "#", nest: "brace" },
   rb: hash, sh: hash, jl: hash,
   html: markup("<!--"), htm: markup("<!--"), vue: markup("//"), svelte: markup("//"),
@@ -66,7 +66,9 @@ export function hasHeaderComment(text, kinds) {
   return first >= 0 && kinds[first] === "comment";
 }
 
-// Number of lines wider than the limit.
+// Number of lines that hold one long string literal (at least `width` characters):
+// pasted HTML, SQL, texts or data. Long code lines without such a string do not count.
 export function countLongLines(text, width) {
-  return text.split(/\r?\n/).filter((line) => line.length > width).length;
+  const longString = new RegExp(`(["'\`])(?:\\\\.|(?!\\1).){${width},}\\1`);
+  return text.split(/\r?\n/).filter((line) => longString.test(line)).length;
 }
