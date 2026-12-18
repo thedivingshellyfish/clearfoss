@@ -1,0 +1,17 @@
+{{- /* ClearFOSS :: criteria.html -- the eight criteria as open/close boxes, each with
+  rule, reason and a hard-to-read and a better example. Data in data/criteria/. */ -}}
+<div class="crit">
+  {{- range index site.Data.criteria site.Language.Lang }}
+  <details>
+    <summary><b>{{ .id }}</b> <span>{{ .name }}</span></summary>
+    <p><b>{{ .rec }}</b></p>
+    <p>{{ .why }}</p>
+    <div class="pair">
+      <div><b>{{ partial "t" "crit.bad" }}</b>
+        <pre tabindex="0"><code>{{ .bad }}</code></pre></div>
+      <div><b>{{ partial "t" "crit.good" }}</b>
+        <pre tabindex="0"><code>{{ .good }}</code></pre></div>
+    </div>
+  </details>
+  {{- end }}
+</div>

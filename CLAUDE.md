@@ -14,7 +14,7 @@ Project values (from READABILITY.md):
 - file length: about 120 code lines per file
 - line width: 100 characters
 - nesting: at most 3 levels inside a function
-- comments: English, header line "// ClearFOSS demo :: <file> -- purpose"
+- comments: English, header line "ClearFOSS :: <file> -- purpose"
 
 Rules:
 1. Keep it simple (RC-1). Avoid deep nesting. Return early. Move conditions

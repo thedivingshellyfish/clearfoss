@@ -1,0 +1,94 @@
+# ClearFOSS website, built with Hugo (https://gohugo.io).
+#
+#   content/en, content/de   pages as Markdown, one file per page and language
+#   layouts/                 page templates; header and footer exist only once
+#   data/                    texts of the interface, criteria, quiz, demo code
+#   static/                  copied as it is: CSS, JavaScript, fonts, images
+#
+# Preview:  hugo server         Build:  hugo --gc   (output in public/)
+
+# baseURL "/" + relativeURLs: every link is written relative, so the site works
+# under /clearfoss/ on GitHub Pages, in a fork and as a single folder.
+# uglyURLs: pages are files like tools.html, so any plain file host can serve them.
+baseURL = "/"
+relativeURLs = true
+uglyURLs = true
+title = "ClearFOSS"
+disableDefaultLanguageRedirect = true
+disableKinds = ["taxonomy", "term", "rss", "sitemap", "robotstxt", "section"]
+timeZone = "Europe/Berlin"
+
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+
+[params]
+  version = "1.0"
+  # Short summary of the site for search in hosting platforms (meta claude:search).
+  searchSummary = """Website for ClearFOSS, simple guidelines for readable code in free and \
+open source projects, in English and German with light and dark mode. Visitors compare \
+messy and readable example code, browse the eight criteria, read the guidelines, build \
+a system prompt for AI coding assistants, make a README badge, scan a GitHub repository \
+or local folder, and see a Glass Box transparency page with AI disclosure and privacy \
+notes. Teal and white, with a magnifying-glass logo."""
+
+[markup.goldmark]
+  [markup.goldmark.parser.attribute]
+    block = true          # {.lead} or {.small} under a paragraph sets its class
+  [markup.goldmark.renderer]
+    unsafe = false        # no raw HTML in Markdown (RC-5)
+[markup.highlight]
+  codeFences = false      # code blocks stay plain, styled by base.css
+
+[languages.en]
+  languageName = "EN"
+  weight = 1
+  contentDir = "content/en"
+
+[languages.de]
+  languageName = "DE"
+  weight = 2
+  contentDir = "content/de"
+  disableKinds = ["taxonomy", "term", "rss", "sitemap", "robotstxt", "section", "404"]
+
+# Menus: "main" in the header, "footer" at the bottom of every page.
+[[languages.en.menus.main]]
+  name = "Guidelines"
+  pageRef = "/guidelines"
+  weight = 10
+[[languages.en.menus.main]]
+  name = "Tools"
+  pageRef = "/tools"
+  weight = 20
+[[languages.en.menus.main]]
+  name = "Glass box"
+  pageRef = "/transparency"
+  weight = 30
+[[languages.en.menus.footer]]
+  name = "AI disclosure & privacy"
+  pageRef = "/transparency"
+  weight = 10
+[[languages.en.menus.footer]]
+  name = "Imprint"
+  pageRef = "/imprint"
+  weight = 20
+
+[[languages.de.menus.main]]
+  name = "Leitfaden"
+  pageRef = "/leitfaden"
+  weight = 10
+[[languages.de.menus.main]]
+  name = "Werkzeuge"
+  pageRef = "/werkzeuge"
+  weight = 20
+[[languages.de.menus.main]]
+  name = "Glass Box"
+  pageRef = "/transparenz"
+  weight = 30
+[[languages.de.menus.footer]]
+  name = "KI-Offenlegung & Datenschutz"
+  pageRef = "/transparenz"
+  weight = 10
+[[languages.de.menus.footer]]
+  name = "Impressum"
+  pageRef = "/impressum"
+  weight = 20

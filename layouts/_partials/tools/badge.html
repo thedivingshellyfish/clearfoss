@@ -1,0 +1,29 @@
+{{- /* ClearFOSS :: tools/badge.html -- pick a level, get the badge and its Markdown line. */ -}}
+<section id="badge" class="band" aria-labelledby="badge-title">
+  <h2 id="badge-title">{{ partial "t" "badge.title" }}</h2>
+  <p class="lead">{{ partial "t" "badge.lead" }}</p>
+  <div class="tool">
+    <form id="badge-form" class="fields">
+      <fieldset class="levels"><legend>{{ partial "t" "b.level" }}</legend>
+        {{- range slice "adopted" "basic" "exemplary" }}
+        <label class="pick"><input type="radio" name="b-level" id="b-{{ . }}" value="{{ . }}"
+          {{- if eq . "basic" }} checked{{ end }}>
+          <span><b>{{ . }}</b> <span>{{ partial "t" (printf "b.%s" .) }}</span></span></label>
+        {{- end }}
+      </fieldset>
+      <label><span>{{ partial "t" "b.link" }}</span>
+        <input id="b-link" value="docs/readable-code-audit-2026-12.md" autocomplete="off"></label>
+      <label><span>{{ partial "t" "b.path" }}</span>
+        <input id="b-path" value="docs" autocomplete="off"></label>
+      <label class="check"><input type="checkbox" id="b-shields">
+        <span>{{ partial "t" "b.shields" }}</span></label>
+    </form>
+    <div class="out">
+      <div class="preview"><img id="badge-img" src="{{ "img/badge-basic.svg" | relURL }}"
+        alt="ClearFOSS: basic" height="20"></div>
+      <div class="tabs"><span>{{ partial "t" "b.md" }}</span>
+        <button id="copy-badge" type="button" class="copy">{{ partial "t" "copy" }}</button></div>
+      <pre class="scroll" tabindex="0"><code id="badge-code"></code></pre>
+    </div>
+  </div>
+</section>

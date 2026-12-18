@@ -1,0 +1,14 @@
+{{- /* ClearFOSS :: single.html -- a text page from Markdown, with a table of contents
+  when the page asks for one (toc: true). */ -}}
+{{ define "main" }}
+<article class="band prose">
+  <h1>{{ .Title }}</h1>
+  {{- if .Params.toc }}
+  <nav class="toc" aria-labelledby="toc-title">
+    <h2 id="toc-title">{{ partial "t" "toc" }}</h2>
+    {{ .TableOfContents }}
+  </nav>
+  {{- end }}
+  {{ .Content }}
+</article>
+{{ end }}

@@ -1,6 +1,6 @@
 # ClearFOSS
 
-[![ClearFOSS: adopted](img/badge-adopted.svg)](READABILITY.md)
+[![ClearFOSS: adopted](static/img/badge-adopted.svg)](READABILITY.md)
 
 **Readable code for free and open source projects.**
 
@@ -10,11 +10,12 @@ ClearFOSS gives simple guidelines for readable code: for newcomers who want to
 contribute, researchers who want to check what software calculates, and anyone who
 wants to learn. Eight criteria (RC-1 to RC-7, with RC-5a) work three ways:
 
-1. **Guidelines** for people: [`docs/readable-code-audit.md`](docs/readable-code-audit.md)
+1. **Guidelines** for people: [`content/en/guidelines.md`](content/en/guidelines.md)
+   (German summary: [`content/de/leitfaden.md`](content/de/leitfaden.md))
 2. **A system prompt** for AI coding assistants, so code is readable from the start
 3. **An audit** with traffic lights and badges: *adopted*, *basic*, *exemplary*
 
-The website (`index.html`) lets you try all three: build your system prompt, make a
+The website lets you try all three: build your system prompt, make a
 README badge, and check a GitHub repository or a folder on your computer.
 
 ClearFOSS covers readability and accessibility. For transparency, licences, AI
@@ -23,16 +24,23 @@ disclosure and privacy it works together with
 
 ## Try it
 
-The website has no build step. Because it loads its own files, open it through a
-small local web server instead of double-clicking `index.html`:
+The website is built with [Hugo](https://gohugo.io), the same way as the Glass Box
+and jellyqda websites: pages from Markdown in `content/`, templates in `layouts/`,
+and the interactive tools as plain JavaScript in `static/js/`. The script
+`tools/setup_hugo.sh` downloads the pinned Hugo version and checks it by SHA-256.
 
 ```bash
-python3 -m http.server 8000
+export PATH="$(bash tools/setup_hugo.sh):$PATH"
 ```
 
-Then open <http://localhost:8000>. On GitHub, the workflow in
-`.github/workflows/pages.yml` publishes the site to GitHub Pages on every push to
-`main` (enable it once under *Settings › Pages › Source: GitHub Actions*).
+```bash
+hugo server
+```
+
+Then open <http://localhost:1313>. `hugo --gc` builds the site into `public/`.
+On GitHub, the workflow in `.github/workflows/pages.yml` builds and publishes the
+site to GitHub Pages on every push to `main` (enable it once under
+*Settings › Pages › Source: GitHub Actions*).
 
 On a phone, the site can be added to the home screen (*Add to home screen* or
 *Install app*). It then opens in its own window with the ClearFOSS icon.
@@ -44,8 +52,8 @@ It needs a connection: there is no offline mode.
 - It **collects no usage data**: no cookies, no tracking, no analytics, so nothing can
   be sold or monetised.
 - The website **loads nothing from other servers**: fonts and images are part of it.
-- It remembers your language and colour mode **only in your own browser**
-  (localStorage). Clearing site data removes it.
+- It remembers your colour mode **only in your own browser** (localStorage).
+  Clearing site data removes it.
 - **Folder check:** files are read in your browser and never leave your computer.
 - **GitHub check:** only when you press “Check repository”, your browser asks GitHub
   (`api.github.com`, `raw.githubusercontent.com`) for the file list and files of the
@@ -57,11 +65,15 @@ It needs a connection: there is no offline mode.
 
 | Path | What it is |
 |---|---|
-| `index.html`, `css/`, `js/` | the website (no build step, no frameworks) |
-| `i18n/`, `data/`, `templates/` | texts in English and German, examples, prompt templates |
-| `img/`, `fonts/`, `brand/` | logo, badges, app icons, fonts, brand preview |
-| `site.webmanifest` | name, colours and icons for installing the site as a web app |
-| `docs/readable-code-audit.md` | the ClearFOSS guidelines and audit |
+| `hugo.toml` | website settings: languages, menus |
+| `content/en/`, `content/de/` | the pages as Markdown, including the guidelines |
+| `layouts/` | page templates (Hugo); header and footer exist only once |
+| `data/` | interface texts in English and German, criteria, quiz, demo code |
+| `static/css/`, `static/js/` | look and behaviour of the website (no frameworks) |
+| `static/templates/` | templates for the system prompt and READABILITY.md |
+| `static/img/`, `static/fonts/`, `brand/` | logo, badges, app icons, fonts, brand preview |
+| `static/site.webmanifest` | name, colours and icons for installing the site as a web app |
+| `tools/setup_hugo.sh` | downloads the pinned Hugo version, checked by SHA-256 |
 | `READABILITY.md` | this project's own ClearFOSS values and exceptions |
 | `GLASSBOX.md`, `AI_DISCLOSURE.md` | Glass Box self-assessment and AI disclosure |
 | `CLAUDE.md` | the ClearFOSS system prompt with this project's values, for AI assistants |
@@ -71,7 +83,7 @@ It needs a connection: there is no offline mode.
 ## Licences
 
 Code: [MIT](LICENSE) · Content: [CC0 1.0](LICENSE-CONTENT.md) ·
-Fonts: [SIL OFL 1.1](fonts/OFL.txt)
+Fonts: [SIL OFL 1.1](static/fonts/OFL.txt)
 
 ## Responsible
 

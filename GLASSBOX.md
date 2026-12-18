@@ -15,9 +15,10 @@ The levels build on each other: Plus includes Maxim, Excellent includes Plus.
 ## Maxim – all five required
 
 - [x] **1. Imprint and accountability:** a clearly reachable person or organisation is responsible.\
-  Evidence: [README › Responsible](README.md#responsible), imprint on the website (section “A glass box”), [`CITATION.cff`](CITATION.cff)
+  Evidence: [README › Responsible](README.md#responsible), imprint on the website ([`content/en/imprint.md`](content/en/imprint.md)), [`CITATION.cff`](CITATION.cff)
 - [x] **2. Open source:** the complete source code is open to read.\
-  Evidence: all files of the website are plain, unminified source; no build step
+  Evidence: all source files are plain and unminified; Hugo builds the pages from them
+  ([`hugo.toml`](hugo.toml), [`layouts/`](layouts/), [`content/`](content/))
 - [ ] **3. Public repository:** the code is in a public repository and its history can be followed.\
   Evidence: open — repository not public yet
   - [x] AI use is disclosed: *that* and *how* AI was used. Evidence: [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md)
@@ -32,8 +33,8 @@ The levels build on each other: Plus includes Maxim, Excellent includes Plus.
 
 - [x] **6. Privacy first:** it is stated that the software sends nothing over the network,
   or exactly what, where, when, why, and how to switch it off.\
-  Evidence: [README › Free and private](README.md#free-and-private) and the section
-  “A glass box” on the website: fonts and images are hosted with the site; only the
+  Evidence: [README › Free and private](README.md#free-and-private) and the privacy
+  section of the glass box page ([`content/en/transparency.md`](content/en/transparency.md)): fonts and images are hosted with the site; only the
   optional GitHub check contacts GitHub, and only when you press the button
 
 ## Excellent – Plus and

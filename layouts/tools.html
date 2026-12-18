@@ -1,0 +1,18 @@
+{{- /* ClearFOSS :: tools.html -- the three tools: AI prompt, badge and check.
+  The forms are written here; the scripts in static/js/ fill in the outputs. */ -}}
+{{ define "main" }}
+<nav class="band subnav" aria-label="{{ partial "t" "nav.tools" }}">
+  <a href="#prompt">{{ partial "t" "nav.prompt" }}</a>
+  <a href="#badge">{{ partial "t" "nav.badge" }}</a>
+  <a href="#check">{{ partial "t" "nav.check" }}</a>
+</nav>
+<h1 class="sr-only">{{ .Title }}</h1>
+{{ partial "tools/prompt.html" . }}
+{{ partial "tools/badge.html" . }}
+{{ partial "tools/check.html" . }}
+{{ end }}
+{{ define "scripts" }}
+{{- partial "publish-data.html" . }}
+<script type="module" src="{{ "js/tools.js" | relURL }}"></script>
+<script type="module" src="{{ "js/restore.js" | relURL }}"></script>
+{{ end }}

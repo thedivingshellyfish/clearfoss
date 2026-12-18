@@ -1,0 +1,32 @@
+{{- /* ClearFOSS :: home.html -- start page: claim, example code before and after,
+  and the eight criteria, each with an example. */ -}}
+{{ define "main" }}
+{{- $tools := site.GetPage "/tools" | default (site.GetPage "/werkzeuge") -}}
+{{- $guide := site.GetPage "/guidelines" | default (site.GetPage "/leitfaden") -}}
+<section id="start" class="hero band" aria-labelledby="hero-title">
+  <div class="intro">
+    <h1 id="hero-title">{{ partial "t" "hero.title" }}</h1>
+    <p>{{ partial "t" "hero.p1" }}</p>
+    <p>{{ partial "t" "hero.p2" }}</p>
+    <div class="actions">
+      <a class="btn" href="{{ $tools.RelPermalink }}#prompt">{{ partial "t" "hero.cta1" }}</a>
+      <a class="btn ghost" href="{{ $tools.RelPermalink }}#check">{{ partial "t" "hero.cta2" }}</a>
+    </div>
+  </div>
+  {{ partial "demo.html" . }}
+</section>
+
+<section id="criteria" class="band" aria-labelledby="crit-title">
+  <h2 id="crit-title">{{ partial "t" "crit.title" }}</h2>
+  <p class="lead">{{ partial "t" "crit.lead" }}</p>
+  {{ partial "criteria.html" . }}
+  <p class="actions">
+    <a class="btn" href="{{ $guide.RelPermalink }}">{{ partial "t" "crit.more" }}</a>
+    <a class="btn ghost-light" href="{{ $tools.RelPermalink }}">{{ partial "t" "tools.more" }}</a>
+  </p>
+</section>
+{{ end }}
+{{ define "scripts" }}
+{{- partial "publish-data.html" . }}
+<script type="module" src="{{ "js/demo.js" | relURL }}"></script>
+{{ end }}

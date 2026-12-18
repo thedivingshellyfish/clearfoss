@@ -1,0 +1,6 @@
+{{- /* ClearFOSS :: render-image.html -- images in Markdown pages.
+  The guidelines point to ../../static/img/... so the images also show on GitHub;
+  on the website that path becomes the site's own img/ folder. */ -}}
+{{- $src := .Destination | strings.TrimPrefix "../../static/" -}}
+{{- if not (strings.Contains $src "://") }}{{ $src = $src | relURL }}{{ end -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>

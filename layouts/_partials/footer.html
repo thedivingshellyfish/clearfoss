@@ -1,0 +1,14 @@
+{{- /* ClearFOSS :: footer.html -- version line, own-rules note,
+  links to disclosure and imprint, and the message area for screen readers. */ -}}
+<footer class="band foot">
+  <p><img src="{{ "img/logo-on-dark.svg" | relURL }}" alt="" width="28" height="28">
+    <span>{{ partial "t" "foot.line" }}</span></p>
+  <p class="small">{{ partial "t" "foot.rules" }}</p>
+  <nav class="small" aria-label="{{ partial "t" "foot.label" }}">
+    {{- range $i, $item := site.Menus.footer }}{{ if $i }} · {{ end }}
+    <a href="{{ $item.URL }}">{{ $item.Name }}</a>
+    {{- end }}
+  </nav>
+  <p class="small">{{ partial "t" "foot.a11y" }}</p>
+</footer>
+<p id="live" class="toast" role="status"></p>

@@ -1,5 +1,7 @@
-# Publishes the website to GitHub Pages on every push to main.
-# The site has no build step: the repository is served as it is.
+# Builds the website with Hugo and publishes it to GitHub Pages on every push to main.
+#   Hugo    -> pages from content/ (Markdown) with layouts/, data/ and static/
+#   deploy  -> GitHub Pages
+# One-time setup: Settings -> Pages -> Source: "GitHub Actions"
 name: Website
 on:
   push:
@@ -13,16 +15,24 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # pinned release file, checked by SHA-256 (no third-party action)
+      - name: Hugo
+        run: bash tools/setup_hugo.sh >> "$GITHUB_PATH"
+      - name: Build the website with Hugo
+        run: hugo --gc --panicOnWarning
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
   deploy:
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
       - id: deployment
         uses: actions/deploy-pages@v4

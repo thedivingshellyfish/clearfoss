@@ -1,0 +1,23 @@
+{{- /* ClearFOSS :: head.html -- title, description, icons, styles and the theme script.
+  theme.js is a classic script here, so the saved colour mode applies before the first paint. */ -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}ClearFOSS{{ else }}{{ .LinkTitle }} · ClearFOSS{{ end }}</title>
+<meta name="description" content="{{ .Description }}">
+{{- with site.Params.searchSummary }}
+<meta name="claude:search" content="{{ . }}">
+{{- end }}
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .RelPermalink }}">
+{{- end }}
+<link rel="icon" href="{{ "img/icon.svg" | relURL }}" type="image/svg+xml">
+<link rel="icon" href="{{ "img/favicon-32.png" | relURL }}" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ "img/apple-touch-icon.png" | relURL }}">
+<link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
+<meta name="theme-color" content="#0b4f55" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#072a2e" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="ClearFOSS">
+{{- range slice "fonts" "base" "parts" "check" "page" }}
+<link rel="stylesheet" href="{{ printf "css/%s.css" . | relURL }}">
+{{- end }}
+<script src="{{ "js/theme.js" | relURL }}"></script>

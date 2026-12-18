@@ -1,0 +1,25 @@
+{{- /* ClearFOSS :: demo.html -- the code card in the hero. Both versions are on the page;
+  demo.js shows one at a time. Without JavaScript the readable version stays visible. */ -}}
+<figure class="demo">
+  <div class="bar">
+    <span>count_segments.py</span>
+    <div class="toggle" role="group" aria-label="{{ partial "t" "demo.label" }}">
+      {{- range slice "before" "after" }}
+      <button id="demo-{{ . }}" type="button" aria-controls="demo-{{ . }}-code"
+        aria-pressed="{{ eq . "after" }}">{{ partial "t" (printf "demo.%s" .) }}</button>
+      {{- end }}
+    </div>
+  </div>
+  {{- range slice "before" "after" }}
+  <div id="demo-{{ . }}-code"{{ if eq . "before" }} hidden{{ end }}>
+    <pre tabindex="0"><code>{{ (index site.Data.demo .).code }}</code></pre>
+    <ul class="notes">
+      {{- $class := cond (eq . "before") "bad" "" }}
+      {{- range partial "t" (printf "demo.notes.%s" .) }}
+      <li{{ with $class }} class="{{ . }}"{{ end }}>{{ . }}</li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- end }}
+  <figcaption>{{ partial "t" "demo.caption" }}</figcaption>
+</figure>

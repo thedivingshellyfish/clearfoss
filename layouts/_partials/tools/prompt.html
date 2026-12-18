@@ -1,0 +1,45 @@
+{{- /* ClearFOSS :: tools/prompt.html -- form for the AI system prompt and READABILITY.md. */ -}}
+<section id="prompt" class="band alt" aria-labelledby="prompt-title">
+  <h2 id="prompt-title">{{ partial "t" "prompt.title" }}</h2>
+  <p class="lead">{{ partial "t" "prompt.lead" }}</p>
+  <div class="tool">
+    <form id="prompt-form" class="fields">
+      {{- $german := eq site.Language.Lang "de" }}
+      <label><span>{{ partial "t" "p.name" }}</span>
+        <input id="p-name" value="fieldnotes" autocomplete="off"></label>
+      <label><span>{{ partial "t" "p.lines" }}</span>
+        <input id="p-lines" type="number" min="40" max="400" value="120"></label>
+      <label><span>{{ partial "t" "p.width" }}</span>
+        <input id="p-width" type="number" min="60" max="200" value="100"></label>
+      <label><span>{{ partial "t" "p.nesting" }}</span>
+        <input id="p-nesting" type="number" min="1" max="8" value="3"></label>
+      <label><span>{{ partial "t" "p.lang" }}</span>
+        <input id="p-lang" value="{{ cond $german "Deutsch" "English" }}"></label>
+      <label><span>{{ partial "t" "p.header" }}</span>
+        <input id="p-header" value="# fieldnotes :: <file> -- {{ cond $german "Zweck" "purpose" }}">
+      </label>
+      <label><span>{{ partial "t" "p.target" }}</span>
+        <select id="p-target">
+          {{- range slice "CLAUDE.md" "AGENTS.md" ".github/copilot-instructions.md" }}
+          <option value="{{ . }}">{{ . }}</option>
+          {{- end }}
+          <option value="system">{{ partial "t" "p.targetSystem" }}</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="p-glassbox" checked>
+        <span>{{ partial "t" "p.glassbox" }}</span></label>
+      <p class="small">{{ partial "t" "p.example" }}</p>
+    </form>
+    <div class="out">
+      <div class="tabs" role="group" aria-label="{{ partial "t" "out.label" }}">
+        {{- range slice "prompt" "readme" }}
+        <button id="out-{{ . }}" type="button" aria-pressed="{{ eq . "prompt" }}">
+          {{- partial "t" (printf "out.%s" .) }}</button>
+        {{- end }}
+        <button id="copy-prompt" type="button" class="copy">{{ partial "t" "copy" }}</button>
+      </div>
+      <pre class="scroll" tabindex="0"><code id="prompt-text"></code></pre>
+      <p id="prompt-hint" class="small"></p>
+    </div>
+  </div>
+</section>

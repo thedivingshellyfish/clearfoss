@@ -1,0 +1,47 @@
+/* ClearFOSS :: page.css -- look of the criteria boxes, text pages, table of contents,
+   the tools menu and the footer links. */
+
+/* Criteria on the start page: boxes that open on click, two columns when there is room. */
+.crit { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+  align-items: start; margin-bottom: 28px; }
+.crit details { border: 1.5px solid var(--line); border-radius: 10px; padding: 0 16px; }
+.crit details[open] { border-left: 4px solid var(--accent); padding-bottom: 12px; }
+.crit summary { cursor: pointer; padding: 12px 0; display: flex; gap: 10px; min-height: 44px;
+  font-weight: 700; }
+.crit summary b { color: var(--teal); min-width: 3.6em; }
+.pair { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.pair pre { background: var(--code); padding: 12px; border-radius: 8px; margin: 6px 0 0; }
+/* A second button on a light band: outlined in teal. */
+.ghost-light { background: none; color: var(--teal); border: 2px solid var(--teal); }
+
+/* Text pages from Markdown: a comfortable line length, tables that scroll on phones. */
+.prose { max-width: calc(72ch + 10vw); }
+.prose h2 { margin-top: 1.6em; }
+.prose h3 { margin-top: 1.3em; }
+.prose table { border-collapse: collapse; display: block; overflow-x: auto; margin: 16px 0; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 6px 10px; text-align: left;
+  vertical-align: top; }
+.prose pre { background: var(--code); border: 1px solid var(--line); border-radius: 10px;
+  padding: 16px; }
+.prose blockquote { border-left: 4px solid var(--accent); margin: 16px 0; padding-left: 16px;
+  font-size: 20px; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
+.prose .lead { font-size: 19px; }
+
+/* Table of contents: a quiet box at the start of long pages. */
+.toc { background: var(--alt); border-radius: 10px; padding: 16px 20px; margin: 20px 0 32px; }
+.toc h2 { font-size: 18px; margin: 0 0 8px; }
+.toc ul { margin: 0; padding-left: 20px; }
+.toc ul ul { display: none; }
+.toc li { margin: 4px 0; }
+
+/* Tools page: links to its three parts. */
+.subnav { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 16px;
+  border-bottom: 1px solid var(--line); }
+.subnav a { color: var(--teal); background: none; padding: 10px 14px;
+  border: 2px solid var(--line); border-radius: 8px; font-weight: 700; }
+.subnav a:hover { background: var(--alt); }
+
+/* Footer links: white on the dark band. */
+.foot nav { display: block; color: #d5ecea; margin-bottom: 8px; }
+.foot nav a { display: inline-block; padding: 10px 4px; color: #fff; text-decoration: underline; }

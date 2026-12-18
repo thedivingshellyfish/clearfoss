@@ -1,0 +1,4 @@
+# Built by Hugo: the website output and its lock file.
+public/
+resources/_gen/
+.hugo_build.lock
