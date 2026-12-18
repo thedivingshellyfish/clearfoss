@@ -3,11 +3,15 @@
 /* Header and hero share the deep teal ground, so the first screen reads as one. */
 .top, .hero, .foot { background: var(--deep); color: #fff; }
 .top { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center;
-  justify-content: space-between; padding-block: 14px; position: sticky; top: 0; z-index: 5; }
+  justify-content: space-between; padding-block: 14px; }
+/* Header and part menu stay at the top while the page scrolls. */
+.masthead { position: sticky; top: 0; z-index: 5; }
 /* Phones: logo and switches in one row, section links scroll sideways below.
-   The header does not stick there, so it never covers half the small screen. */
+   The header scrolls away there, so it never covers half the small screen;
+   only the part menu stays (display: contents lets it stick on its own). */
 @media (max-width: 700px) {
-  .top { position: static; padding-block: 10px; }
+  .masthead { display: contents; }
+  .top { padding-block: 10px; }
   .top nav { order: 3; width: 100%; margin-inline: -12px; }
   html { scroll-padding-top: 0; }
 }

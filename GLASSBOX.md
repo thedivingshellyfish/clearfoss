@@ -34,7 +34,7 @@ The levels build on each other: Plus includes Maxim, Excellent includes Plus.
 - [x] **6. Privacy first:** it is stated that the software sends nothing over the network,
   or exactly what, where, when, why, and how to switch it off.\
   Evidence: [README › Free and private](README.md#free-and-private) and the privacy
-  section of the glass box page ([`content/en/transparency.md`](content/en/transparency.md)): fonts and images are hosted with the site; only the
+  section of the transparency page ([`content/en/transparency.md`](content/en/transparency.md)): fonts and images are hosted with the site; only the
   optional GitHub check contacts GitHub, and only when you press the button
 
 ## Excellent – Plus and

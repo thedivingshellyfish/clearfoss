@@ -18,7 +18,7 @@ ORCID: [0009-0007-8371-9465](https://orcid.org/0009-0007-8371-9465)
 ## Datenschutz
 
 Was diese Seite wann sendet, steht auf der
-[Glass-Box-Seite](transparenz.html#privacy). Kurz: nichts, außer du prüfst
+[Transparenz-Seite](transparenz.html#privacy). Kurz: nichts, außer du prüfst
 selbst ein GitHub-Repository.
 
 ## Zitieren

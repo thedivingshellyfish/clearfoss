@@ -14,8 +14,11 @@
 /* A second button on a light band: outlined in teal. */
 .ghost-light { background: none; color: var(--teal); border: 2px solid var(--teal); }
 
-/* Text pages from Markdown: a comfortable line length, tables that scroll on phones. */
-.prose { max-width: calc(72ch + 10vw); }
+/* Text pages from Markdown: one reading column in the middle of the page,
+   tables that scroll on phones. The side padding of .band stays outside it. */
+.prose { box-sizing: content-box; max-width: 48rem; margin-inline: auto;
+  padding-inline: max(5vw, 16px); }
+.prose h1, .prose h2 { max-width: none; }
 .prose h2 { margin-top: 1.6em; }
 .prose h3 { margin-top: 1.3em; }
 .prose table { border-collapse: collapse; display: block; overflow-x: auto; margin: 16px 0; }
@@ -35,12 +38,22 @@
 .toc ul ul { display: none; }
 .toc li { margin: 4px 0; }
 
-/* Tools page: links to its three parts. */
-.subnav { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 16px;
-  border-bottom: 1px solid var(--line); }
-.subnav a { color: var(--teal); background: none; padding: 10px 14px;
-  border: 2px solid var(--line); border-radius: 8px; font-weight: 700; }
-.subnav a:hover { background: var(--alt); }
+/* Tools page: a menu of its three parts, right under the header. It stays at
+   the top (see .masthead), and marks the part in view (js/subnav.js). */
+.subnav { display: flex; justify-content: center; gap: 8px; padding-block: 8px;
+  background: var(--bg); border-bottom: 1px solid var(--line); }
+.subnav a { color: var(--teal); padding: 10px 16px; border-radius: 8px; font-weight: 700;
+  text-decoration: none; border: 2px solid transparent; }
+.subnav a:hover { border-color: var(--line); }
+.subnav a[aria-current=true] { background: var(--teal); color: var(--bg); }
+/* Jumps to a part land below header and menu, not hidden behind them. */
+html:has(.subnav) { scroll-padding-top: 140px; }
+@media (max-width: 700px) {
+  .subnav { position: sticky; top: 0; z-index: 5; }
+  html:has(.subnav) { scroll-padding-top: 70px; }
+}
+/* Tools page: each part starts with a centred heading and lead. */
+.tools-part > h2, .tools-part > .lead { margin-inline: auto; text-align: center; }
 
 /* Footer links: white on the dark band. */
 .foot nav { display: block; color: #d5ecea; margin-bottom: 8px; }

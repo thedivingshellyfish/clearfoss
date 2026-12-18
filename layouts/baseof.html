@@ -6,7 +6,11 @@
 </head>
 <body>
 <a class="skip" href="#main">{{ partial "t" "skip" }}</a>
+{{- /* Header and, on some pages, a menu of the page's parts: together they stay at the top. */}}
+<div class="masthead">
 {{ partial "header.html" . }}
+{{- block "subnav" . }}{{ end }}
+</div>
 <main id="main" tabindex="-1">
 {{- block "main" . }}{{ end }}
 </main>

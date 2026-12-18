@@ -28,16 +28,14 @@ defaultContentLanguageInSubdir = false
 open source projects, in English and German with light and dark mode. Visitors compare \
 messy and readable example code, browse the eight criteria, read the guidelines, build \
 a system prompt for AI coding assistants, make a README badge, scan a GitHub repository \
-or local folder, and see a Glass Box transparency page with AI disclosure and privacy \
-notes. Teal and white, with a magnifying-glass logo."""
+or local folder, and read how ClearFOSS itself works: AI disclosure, privacy and a \
+reflection. Teal and white, with a magnifying-glass logo."""
 
 [markup.goldmark]
   [markup.goldmark.parser.attribute]
     block = true          # {.lead} or {.small} under a paragraph sets its class
   [markup.goldmark.renderer]
     unsafe = false        # no raw HTML in Markdown (RC-5)
-[markup.highlight]
-  codeFences = false      # code blocks stay plain, styled by base.css
 
 [languages.en]
   languageName = "EN"
@@ -60,7 +58,7 @@ notes. Teal and white, with a magnifying-glass logo."""
   pageRef = "/tools"
   weight = 20
 [[languages.en.menus.main]]
-  name = "Glass box"
+  name = "Transparency"
   pageRef = "/transparency"
   weight = 30
 [[languages.en.menus.footer]]
@@ -81,7 +79,7 @@ notes. Teal and white, with a magnifying-glass logo."""
   pageRef = "/werkzeuge"
   weight = 20
 [[languages.de.menus.main]]
-  name = "Glass Box"
+  name = "Transparenz"
   pageRef = "/transparenz"
   weight = 30
 [[languages.de.menus.footer]]

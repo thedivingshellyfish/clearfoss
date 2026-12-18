@@ -1,7 +1,7 @@
 ---
 title: "So arbeitet ClearFOSS selbst"
-linkTitle: "Glass Box"
-description: "Wo ClearFOSS bei den Glass-Box-Kriterien steht, wie KI genutzt wurde, was wohin gesendet wird, und eine Reflexion der verantwortlichen Person."
+linkTitle: "Transparenz"
+description: "Wie KI für ClearFOSS genutzt wurde, was wohin gesendet wird, und eine Reflexion der verantwortlichen Person."
 translationKey: transparency
 ---
 
