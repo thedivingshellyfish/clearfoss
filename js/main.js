@@ -7,7 +7,6 @@ import { initDemo } from "./demo.js";
 import { initCriteria } from "./criteria.js";
 import { initPrompt } from "./prompt.js";
 import { initScan } from "./scan.js";
-import { initTransparency } from "./transparency.js";
 
 // Forms are built at once, before typed values are restored. The other parts start
 // once the texts are loaded. A part that fails shows a short note instead of
@@ -17,8 +16,7 @@ initBadge();
 initTheme();
 initScan();
 await initI18n().catch(() => {});
-const parts = [[initDemo, "demo-code"], [initCriteria, "crit-detail"], [initPrompt, "prompt-text"],
-  [initTransparency, "gb-list"]];
+const parts = [[initDemo, "demo-code"], [initCriteria, "crit-detail"], [initPrompt, "prompt-text"]];
 for (const [start, boxId] of parts) {
   start().catch(() => {
     document.getElementById(boxId).textContent = "This part could not load its files.";
