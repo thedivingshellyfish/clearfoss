@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<!-- ClearFOSS demo site: content only. Look in css/, behaviour in js/, texts in i18n/ and data/.
+  -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClearFOSS</title>
+<meta name="claude:search"
+  content="Demo website for ClearFOSS, simple guidelines for readable code in free and open source
+    projects, in English and German with light and dark mode. Visitors compare messy and readable
+    example code, browse the eight criteria, build a system prompt for AI coding assistants, make a
+    README badge, scan a GitHub repository or local folder, and see a Glass Box transparency status
+    with AI disclosure and privacy notes. Teal and white, with a magnifying-glass logo.">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/parts.css">
+<link rel="stylesheet" href="css/check.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="top band">
+  <a class="brand" href="#start"><img src="img/logo-on-dark.svg" alt="" width="32" height="32">
+    <span>Clear<b>FOSS</b></span></a>
+  <nav class="scroll" aria-label="Sections" data-i18n-label="nav.label">
+    <a href="#criteria" data-i18n="nav.criteria">Criteria</a>
+      <a href="#prompt" data-i18n="nav.prompt">AI prompt</a>
+        <a href="#badge" data-i18n="nav.badge">Badge</a>
+          <a href="#check" data-i18n="nav.check">Check</a>
+      <a href="#open" data-i18n="nav.open">Glass box</a>
+  </nav>
+  <div class="ctrl">
+    <div class="langs" role="group" aria-label="Language" data-i18n-label="lang.label">
+      <button id="lang-en" type="button" lang="en" aria-pressed="true">EN</button>
+        <button id="lang-de" type="button" lang="de" aria-pressed="false">DE</button>
+    </div>
+    <div class="langs modes" role="group" aria-label="Colour mode" data-i18n-label="theme.label">
+      <button id="theme-light" type="button" aria-pressed="true" aria-label="Light mode"
+        data-i18n-label="theme.light"><span class="icon sun"></span></button>
+      <button id="theme-dark" type="button" aria-pressed="false" aria-label="Dark mode"
+        data-i18n-label="theme.dark"><span class="icon moon"></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section id="start" class="hero band" aria-labelledby="hero-title">
+  <div class="intro">
+    <h1 id="hero-title"
+      data-i18n="hero.title">Free code is only truly open when people can understand it.</h1>
+    <p data-i18n="hero.p1">ClearFOSS gives simple guidelines for readable code.</p>
+    <p data-i18n="hero.p2">The same seven criteria work three ways.</p>
+    <div class="actions">
+      <a class="btn" href="#prompt" data-i18n="hero.cta1">Build your AI prompt</a>
+        <a class="btn ghost" href="#check" data-i18n="hero.cta2">Check your project</a></div>
+  </div>
+  <figure class="demo">
+    <div class="bar">
+      <span>count_segments.py</span>
+      <div class="toggle" role="group" aria-label="Show code version" data-i18n-label="demo.label">
+        <button id="demo-before" type="button" aria-pressed="false"
+          data-i18n="demo.before">Before</button>
+        <button id="demo-after" type="button" aria-pressed="true"
+          data-i18n="demo.after">ClearFOSS</button>
+      </div>
+    </div>
+    <pre tabindex="0"><code id="demo-code"></code></pre>
+    <ul id="demo-notes" class="notes"></ul>
+    <figcaption data-i18n="demo.caption">Example code, made up for this demo.</figcaption>
+  </figure>
+</section>
+
+<section id="criteria" class="band" aria-labelledby="crit-title">
+  <h2 id="crit-title"
+    data-i18n="crit.title">Seven checks, one question: can a newcomer follow this code?</h2>
+  <p class="lead" data-i18n="crit.lead">All numbers are recommendations.</p>
+  <div class="crit">
+    <div id="crit-list" class="crit-list" role="group" aria-label="Criteria"
+      data-i18n-label="crit.label"></div>
+    <article id="crit-detail" class="crit-detail" aria-live="polite"></article>
+  </div>
+</section>
+
+<section id="prompt" class="band alt" aria-labelledby="prompt-title">
+  <h2 id="prompt-title"
+    data-i18n="prompt.title">Give your AI assistant the rules before it writes code</h2>
+  <p class="lead" data-i18n="prompt.lead">Fill in your project's values.</p>
+  <div class="tool">
+    <form id="prompt-form" class="fields">
+      <label><span data-i18n="p.name">Project name</span>
+        <input id="p-name" value="fieldnotes" autocomplete="off"></label>
+      <label><span data-i18n="p.lines">Code lines per file</span>
+        <input id="p-lines" type="number" min="40" max="400" value="120"></label>
+      <label><span data-i18n="p.width">Line width (characters)</span>
+        <input id="p-width" type="number" min="60" max="200" value="100"></label>
+      <label><span data-i18n="p.nesting">Nesting levels per function</span>
+        <input id="p-nesting" type="number" min="1" max="8" value="3"></label>
+      <label><span data-i18n="p.lang">Comment language</span><input id="p-lang" value="English">
+        </label>
+      <label><span data-i18n="p.header">Header comment format</span>
+        <input id="p-header" value="# fieldnotes :: &lt;file&gt; -- purpose"></label>
+      <label><span data-i18n="p.target">Where your AI tool reads instructions</span>
+        <select id="p-target">
+          <option value="CLAUDE.md">CLAUDE.md</option><option value="AGENTS.md">AGENTS.md</option>
+          <option value=".github/copilot-instructions.md">.github/copilot-instructions.md</option>
+          <option value="system" data-i18n="p.targetSystem">the tool's system prompt field</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="p-glassbox" checked>
+        <span data-i18n="p.glassbox">Add Glass Box rules</span></label>
+      <p class="small" data-i18n="p.example">Example values. Change them to yours.</p>
+    </form>
+    <div class="out">
+      <div class="tabs" role="group" aria-label="Output" data-i18n-label="out.label">
+        <button id="out-prompt" type="button" aria-pressed="true"
+          data-i18n="out.prompt">System prompt</button>
+        <button id="out-readme" type="button" aria-pressed="false"
+          data-i18n="out.readme">READABILITY.md</button>
+        <button id="copy-prompt" type="button" class="copy" data-i18n="copy">Copy</button>
+      </div>
+      <pre class="scroll" tabindex="0"><code id="prompt-text"></code></pre>
+      <p id="prompt-hint" class="small"></p>
+    </div>
+  </div>
+</section>
+
+<section id="badge" class="band" aria-labelledby="badge-title">
+  <h2 id="badge-title" data-i18n="badge.title">Show it in your README</h2>
+  <p class="lead" data-i18n="badge.lead">Three steps.</p>
+  <div class="tool">
+    <form id="badge-form" class="fields">
+      <fieldset class="levels"><legend data-i18n="b.level">Level</legend>
+        <label class="pick"><input type="radio" name="b-level" id="b-adopted" value="adopted"><span>
+          <b>adopted</b> <span data-i18n="b.adopted"></span></span></label>
+        <label class="pick"><input type="radio" name="b-level" id="b-basic" value="basic" checked>
+          <span><b>basic</b> <span data-i18n="b.basic"></span></span></label>
+        <label class="pick"><input type="radio" name="b-level" id="b-exemplary" value="exemplary">
+          <span><b>exemplary</b> <span data-i18n="b.exemplary"></span></span></label>
+      </fieldset>
+      <label><span data-i18n="b.link">Link to evidence</span>
+        <input id="b-link" value="docs/readable-code-audit-2026-12.md" autocomplete="off"></label>
+      <label><span data-i18n="b.path">Folder with badge files</span>
+        <input id="b-path" value="docs" autocomplete="off"></label>
+      <label class="check"><input type="checkbox" id="b-shields">
+        <span data-i18n="b.shields">Use shields.io instead</span></label>
+    </form>
+    <div class="out">
+      <div class="preview">
+        <img id="badge-img" src="img/badge-basic.svg" alt="ClearFOSS: basic" height="20"></div>
+      <div class="tabs"><span data-i18n="b.md">Markdown for your README</span>
+        <button id="copy-badge" type="button" class="copy" data-i18n="copy">Copy</button></div>
+      <pre class="scroll" tabindex="0"><code id="badge-code"></code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="check" class="band alt" aria-labelledby="check-title">
+  <h2 id="check-title" data-i18n="check.title">Check: where does your project stand?</h2>
+  <p class="lead" data-i18n="check.lead">Start with the automatic check.</p>
+  <form id="scan-form" class="scan">
+    <h3 data-i18n="scan.title">Automatic check</h3>
+    <label><span data-i18n="scan.url">Public GitHub repository</span>
+      <input id="s-url" type="url" placeholder="https://github.com/owner/repository"
+        autocomplete="url"></label>
+    <div class="row">
+      <button id="s-go" type="submit" class="copy" data-i18n="scan.go">Check repository</button>
+      <button id="s-self" type="button" data-i18n="scan.self">Check this website</button>
+    </div>
+    <label><span data-i18n="scan.folder">Or choose a project folder on your computer</span>
+      <input id="s-folder" type="file" webkitdirectory multiple></label>
+    <p class="small" data-i18n="scan.note">Runs in your browser.</p>
+    <p id="scan-status" role="status"></p>
+    <div id="scan-result" class="scroll"></div>
+    <div id="glassbox-result" class="scroll"></div>
+  </form>
+  <div class="tool">
+    <form id="check-form" class="quiz"></form>
+    <aside class="result" aria-live="polite">
+      <h3 id="check-level">Level</h3>
+      <img id="check-badge" src="img/badge-basic.svg" alt="" height="20">
+      <ul id="check-lights" class="lights"></ul>
+      <p id="check-next"></p>
+    </aside>
+  </div>
+</section>
+
+<section id="open" class="band" aria-labelledby="open-title">
+  <h2 id="open-title" data-i18n="gb.title">A glass box: how ClearFOSS itself works</h2>
+  <p class="lead"><span data-i18n="gb.lead">ClearFOSS follows the Glass Box criteria.</span>
+    <a href="https://thedivingshellyfish.github.io/glassbox/criteria/"
+      data-i18n="gb.link">Glass Box criteria</a></p>
+  <div class="open">
+    <div>
+      <h3 data-i18n="gb.status">Glass Box status</h3>
+      <ul id="gb-list" class="lights gb"></ul>
+      <p class="small" data-i18n="gb.level">Level: not yet.</p>
+    </div>
+    <div id="disclosure">
+      <h3 data-i18n="gb.aiTitle">AI disclosure</h3>
+      <p data-i18n="gb.ai1"></p><p data-i18n="gb.ai2"></p><p data-i18n="gb.ai3"></p>
+      <h3 id="privacy" data-i18n="gb.privTitle">Privacy</h3>
+      <p data-i18n="gb.priv1"></p><p data-i18n="gb.priv2"></p><p data-i18n="gb.priv3"></p>
+      <h3 data-i18n="gb.reflTitle">Reflection</h3>
+      <p data-i18n="gb.refl"></p>
+      <h3 id="imprint" data-i18n="gb.impTitle">Imprint</h3>
+      <address>
+        Shelly Pröhl | jellyqda<br>c/o infinit access g.U.G.<br>
+        Franz-Mehring-Platz 1<br>10243 Berlin<br>Germany
+      </address>
+      <p><span data-i18n="gb.email">Email</span>: jellyqda @ systemli.org<br>
+        ORCID: <a href="https://orcid.org/0009-0007-8371-9465">0009-0007-8371-9465</a></p>
+      <p class="small" data-i18n="gb.cite">Cite ClearFOSS with CITATION.cff in the repository.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band foot">
+  <p><img src="img/logo-on-dark.svg" alt="" width="28" height="28">
+    <span data-i18n="foot.line">ClearFOSS v1.0</span></p>
+  <p class="small" data-i18n="foot.rules">This site follows its own rules.</p>
+  <p class="small"><a href="#disclosure" data-i18n="foot.links">AI disclosure and privacy</a> ·
+    <a href="#imprint" data-i18n="gb.impTitle">Imprint</a></p>
+  <p class="small" data-i18n="foot.a11y">Built to meet WCAG 2.0 level AA.</p>
+</footer>
+<p id="live" class="toast" role="status"></p>
+
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/restore.js"></script>
+</body>
+</html>

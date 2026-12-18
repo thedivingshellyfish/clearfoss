@@ -1,0 +1,66 @@
+[
+ {
+  "id": "RC-1",
+  "name": "Einfacher Code",
+  "rec": "Höchstens 3 Verschachtelungsebenen in einer Funktion.",
+  "why": "Jede weitere Ebene ist eine Sache mehr, die man im Kopf behalten muss. Früh zurückkehren und Bedingungen in gut benannte Hilfsfunktionen auslagern.",
+  "bad": "if user:\n    if user.active:\n        if user.lang:\n            show(user.lang)",
+  "good": "if not is_active_with_language(user):\n    return\nshow(user.lang)"
+ },
+ {
+  "id": "RC-2",
+  "name": "Verständliche Namen",
+  "rec": "Der Name sagt, was eine Funktion tut oder was ein Wert ist.",
+  "why": "Namen aus dem Fachgebiet lassen Neue erraten, was Code tut, ohne jede Zeile zu lesen. Kurze Namen sind für Schleifenzähler in Ordnung.",
+  "bad": "def proc2(tmp, x1):\n    data2 = tmp[x1]",
+  "good": "def count_coded_segments(segments, code_name):\n    user_language = settings[\"language\"]"
+ },
+ {
+  "id": "RC-3",
+  "name": "Überschaubare Dateilänge",
+  "rec": "Etwa 120 Codezeilen pro Datei; mindestens 75 % der Dateien bleiben darunter.",
+  "why": "Eine Datei sollte auf wenige Bildschirme passen. Einige längere Dateien sind in Ordnung, wenn der Grund oben steht.",
+  "bad": "app.js            2 400 Zeilen\n  (Menüs, Export, Grafiken, Übersetzungen)",
+  "good": "# translations.R -- absichtlich ein langer Katalog:\n# alle Oberflächentexte an einem Ort für Übersetzende."
+ },
+ {
+  "id": "RC-4",
+  "name": "Modularer Code",
+  "rec": "Eine Aufgabe pro Funktion, ein Thema pro Datei.",
+  "why": "Kleine Teile lassen sich leichter testen und ändern. Aber eine Datei für jede winzige Funktion zwingt zum ständigen Springen.",
+  "bad": "def load_and_clean_and_plot(path):\n    ...  # 90 Zeilen, drei Aufgaben",
+  "good": "segments = load_segments(path)\nsegments = remove_empty(segments)\nplot_code_counts(segments)"
+ },
+ {
+  "id": "RC-5",
+  "name": "Jede Sprache in eigenen Dateien",
+  "rec": "Kein Inline-CSS oder -JavaScript in HTML, kein HTML oder CSS als String im Code.",
+  "why": "HTML für Inhalt, CSS für Aussehen, JavaScript für Verhalten. So findet man alles dort, wo man es erwartet.",
+  "bad": "<button onclick=\"save()\"\n  style=\"color:red\">Speichern</button>",
+  "good": "<button id=\"save\">Speichern</button>\n<!-- Aussehen: style.css, Verhalten: save.js -->"
+ },
+ {
+  "id": "RC-5a",
+  "name": "Keine langen Strings im Code",
+  "rec": "SVG, Base64, HTML, SQL, Oberflächentexte und Daten liegen in eigenen Dateien.",
+  "why": "Lange Strings verstecken die Logik und machen Zeilen unlesbar. Markup, das aus Daten gebaut wird, etwa eine Grafik, ist in Ordnung.",
+  "bad": "icon = '<svg><path d=\"M12 3 L4 9 L4 21 L20 21 ...\"/></svg>'",
+  "good": "icon = read_file(\"img/home.svg\")"
+ },
+ {
+  "id": "RC-6",
+  "name": "Kommentare in einfachen Worten",
+  "rec": "Jede Datei und Funktion hat einen kurzen Kommentar; schwierige Stellen erklären das Warum.",
+  "why": "Kommentare sind für Menschen, die nicht im Kopf der Autorin stecken. Kurze Sätze, wenig Fachsprache, und mit dem Code mitpflegen.",
+  "bad": "x = x * 0.5  # multiplizieren",
+  "good": "# Gewicht halbieren: Zwei Codierende haben das Segment\n# gesehen, also zählt jede Stimme halb (siehe methods.md)."
+ },
+ {
+  "id": "RC-7",
+  "name": "Barrierefreie Oberfläche",
+  "rec": "Oberflächen erfüllen WCAG 2.0 Stufe AA.",
+  "why": "Offene Software soll für alle nutzbar sein: mit Tastatur, Screenreader oder bei Sehschwäche. Gilt nur, wenn das Projekt eine Oberfläche hat.",
+  "bad": "<img src=\"chart.png\">\n<div onclick=\"save()\">Speichern</div>\n<p style=\"color:#aaa\">Hinweis</p>",
+  "good": "<img src=\"chart.png\" alt=\"Codes pro Dokument\">\n<button id=\"save\">Speichern</button>\n<!-- Textkontrast mindestens 4,5:1 -->"
+ }
+]

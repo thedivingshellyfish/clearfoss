@@ -1,0 +1,14 @@
+# Checks that the level claimed in GLASSBOX.md is backed by the repository.
+# See https://thedivingshellyfish.github.io/glassbox/badges/
+name: Glass Box check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: thedivingshellyfish/glassbox@main

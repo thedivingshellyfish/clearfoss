@@ -1,0 +1,11 @@
+/* ClearFOSS demo :: fonts.css -- Atkinson Hyperlegible, a typeface made for easy reading.
+   The font files are hosted with the site (fonts/, licence: fonts/OFL.txt), so opening
+   the page loads nothing from other servers (Glass Box criterion 6, privacy first). */
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap;
+  src: url(../fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap;
+  src: url(../fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible Mono"; font-weight: 400; font-display: swap;
+  src: url(../fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible Mono"; font-weight: 600; font-display: swap;
+  src: url(../fonts/atkinson-hyperlegible-mono-latin-600-normal.woff2) format("woff2"); }

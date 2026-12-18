@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use ClearFOSS, please cite it as below."
+title: "ClearFOSS: Readable code for free and open source projects"
+type: software
+authors:
+  - given-names: Shelly
+    family-names: Pröhl
+    affiliation: jellyqda
+    orcid: "https://orcid.org/0009-0007-8371-9465"
+license: MIT
+version: "1.0"
+keywords:
+  - readable code
+  - open source
+  - code review
+  - AI-assisted development
+  - accessibility

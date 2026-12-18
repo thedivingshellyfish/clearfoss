@@ -1,0 +1,57 @@
+[
+ {
+  "n": "1",
+  "status": "met",
+  "key": "gb.c1"
+ },
+ {
+  "n": "2",
+  "status": "met",
+  "key": "gb.c2"
+ },
+ {
+  "n": "3",
+  "status": "open",
+  "key": "gb.c3"
+ },
+ {
+  "n": "3a",
+  "status": "met",
+  "key": "gb.c3a"
+ },
+ {
+  "n": "3b",
+  "status": "met",
+  "key": "gb.c3b"
+ },
+ {
+  "n": "3c",
+  "status": "met",
+  "key": "gb.c3c"
+ },
+ {
+  "n": "4",
+  "status": "met",
+  "key": "gb.c4"
+ },
+ {
+  "n": "5",
+  "status": "met",
+  "key": "gb.c5"
+ },
+ {
+  "n": "6",
+  "status": "met",
+  "key": "gb.c6"
+ },
+ {
+  "n": "7",
+  "status": "met",
+  "key": "gb.c7"
+ },
+ {
+  "n": "8",
+  "status": "open",
+  "key": "gb.c8"
+ }
+]

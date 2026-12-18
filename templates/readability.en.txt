@@ -1,0 +1,15 @@
+# Readable code in {{name}}
+
+We follow the ClearFOSS guidelines (v1.0): readable code for newcomers.
+
+- file length: ~{{lines}} code lines, target 75 % of files
+- line width: {{width}} characters
+- nesting: max. {{nesting}} levels per function
+- comments: {{lang}}, header line "{{header}}"
+- accessibility: WCAG 2.0 level AA for every user interface
+
+## Exceptions
+<!-- List files that are longer on purpose, and why. -->
+
+## AI assistants
+AI assistants get the ClearFOSS system prompt in {{target}}.

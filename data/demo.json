@@ -1,0 +1,8 @@
+{
+  "before": {
+    "code": "def proc2(d, x1):\n    r = 0\n    for s in d:\n        if s:\n            if s[\"c\"]:\n                if s[\"c\"] == x1:\n                    r += 1\n    return \"<div style='color:red'><b>\" + str(r) + \"</b></div>\""
+  },
+  "after": {
+    "code": "# Counts how many text segments carry a given code.\n# In: a list of segments and a code name. Out: a number.\n# The number is shown by templates/result.html.\ndef count_coded_segments(segments, code_name):\n    count = 0\n    for segment in segments:\n        if segment_has_code(segment, code_name):\n            count += 1\n    return count\n\n# True if the segment exists and carries this code.\ndef segment_has_code(segment, code_name):\n    return bool(segment) and segment.get(\"code\") == code_name"
+  }
+}

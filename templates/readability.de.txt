@@ -1,0 +1,15 @@
+# Lesbarer Code in {{name}}
+
+Wir folgen den ClearFOSS-Leitlinien (v1.0): lesbarer Code für Neue.
+
+- Dateilänge: ~{{lines}} Codezeilen, Ziel 75 % der Dateien
+- Zeilenbreite: {{width}} Zeichen
+- Verschachtelung: max. {{nesting}} Ebenen pro Funktion
+- Kommentare: {{lang}}, Kopfzeile "{{header}}"
+- Barrierefreiheit: WCAG 2.0 Stufe AA für jede Oberfläche
+
+## Ausnahmen
+<!-- Dateien, die absichtlich länger sind, und warum. -->
+
+## KI-Assistenten
+KI-Assistenten bekommen den ClearFOSS-Systemprompt in {{target}}.

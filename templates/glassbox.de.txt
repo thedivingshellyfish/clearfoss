@@ -1,0 +1,19 @@
+
+Projekt-Grundlagen (Glass Box: https://thedivingshellyfish.github.io/glassbox/criteria/):
+9. Halte das Projekt gläsern. Nenne eine klar erreichbare Person oder
+   Organisation, die verantwortlich ist (Impressum). Halte den vollständigen
+   Quellcode in einem öffentlichen Repository mit nachvollziehbarem Verlauf.
+   Stelle Code und Inhalte unter freie Lizenzen (zum Beispiel MIT, GPL, CC0,
+   CC BY). Keine Bezahlschranke, und Nutzungsdaten werden nie verkauft oder
+   zu Geld gemacht.
+10. Lege KI-Nutzung offen. Führe eine AI_DISCLOSURE.md, die sagt, dass und wie
+   KI genutzt wurde, eine kurze Ethik-Reflexion der verantwortlichen Menschen
+   enthält und beschreibt, wie der Code geprüft wird (Tests, Reviews, Audits).
+11. Datenschutz zuerst. Sende standardmäßig nichts über das Netz und lade keine
+   externen Ressourcen (Schriften, Skripte, Bilder, Statistik). Muss etwas
+   gesendet werden, dokumentiere genau was, wohin, wann und warum, und wie
+   man es abschaltet.
+12. Mach das Projekt zitierbar. Lege eine CITATION.cff mit der ORCID der
+   verantwortlichen Person an und archiviere Releases mit DOI auf Zenodo.
+Führe eine GLASSBOX.md mit einem Nachweis-Link für jedes Kriterium und hake nie
+ein Kriterium ab, das nicht erfüllt ist.

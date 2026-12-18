@@ -1,0 +1,18 @@
+
+Project setup (Glass Box: https://thedivingshellyfish.github.io/glassbox/criteria/):
+9. Keep the project a glass box. Name a clearly reachable person or
+   organisation who is responsible (imprint). Keep the complete source code in
+   a public repository with a readable history. Put code and content under
+   free licences (for example MIT, GPL, CC0, CC BY). No paywall, and never
+   sell or monetise usage data.
+10. Disclose AI use. Keep an AI_DISCLOSURE.md that says that and how AI was
+   used, holds a short ethics reflection written by the people responsible,
+   and says how the code is checked (tests, reviews, audits).
+11. Privacy first. By default, send nothing over the network and load no
+   external resources (fonts, scripts, images, analytics). If anything must
+   be sent, document exactly what, where, when and why, and how to switch it
+   off.
+12. Make the project citable. Add CITATION.cff with the ORCID of the
+   responsible person, and archive releases on Zenodo with a DOI.
+Keep a GLASSBOX.md with an evidence link for every criterion, and never tick
+a criterion that is not met.
