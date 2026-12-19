@@ -122,6 +122,10 @@ function functionComments(text, kinds) {
 // Translation and text catalogs hold UI texts on purpose, whatever their file type.
 const isTextCatalog = (path) => /(^|[\/_.-])(i18n|l10n|locale|locales|translations?|catalog)([\/_.-]|$)/i.test(path);
 
+// The text without comment lines: "<svg>" named in a comment is no pasted asset.
+const codeOnly = (text, kinds) =>
+  text.split(/\r?\n/).filter((line, index) => kinds[index] !== "comment").join("\n");
+
 // All measurements for one file.
 export function analyzeFile(path, text, type, limits) {
   const kinds = classifyLines(text, type);
@@ -135,7 +139,7 @@ export function analyzeFile(path, text, type, limits) {
     markup: Boolean(type.markup),
     barriers: type.markup ? countAll(text, barrierPatterns) : 0,
     // SVG in an HTML or SVG file is ordinary markup; in code it is a pasted asset.
-    assets: countAll(text, type.markup ? assetPatterns.slice(2) : assetPatterns),
+    assets: countAll(codeOnly(text, kinds), type.markup ? assetPatterns.slice(2) : assetPatterns),
     // Long lines only count in code: markup and stylesheets wrap on their own.
     longLines: type.markup || type.style || isTextCatalog(path) ? 0 : countLongLines(text, limits.width),
     header: hasHeaderComment(text, kinds),
