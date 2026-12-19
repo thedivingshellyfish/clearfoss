@@ -88,6 +88,7 @@
   "v.rc4": "Braucht einen Menschen: Hat jede Funktion eine Aufgabe?",
   "v.rc5": "{n} Stellen mit Inline-CSS oder -JS in HTML; {hints} HTML-Schnipsel in Code-Strings (in Ordnung, wenn aus Daten gebaut)",
   "v.rc5a": "{n} eingebettete SVG oder Base64, {long} Texte im Code über {width} Zeichen",
+  "v.noted": "({n} Datei(en) als Ausnahme in READABILITY.md eingetragen)",
   "v.rc6": "{head} % der Dateien mit Kopfkommentar, {fn} % der Funktionen mit Kommentar",
   "light.g": "grün",
   "light.y": "gelb",

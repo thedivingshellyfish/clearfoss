@@ -76,10 +76,12 @@ const vagueNames = [
 ];
 
 // RC-5: inline CSS and JavaScript in HTML (automatic), HTML inside code strings (hint only).
-// Not counted: <style>{{ ... }}</style> and <script>{{ ... }}</script>, where a template
-// copies a separate file in at build time, and style="--x: ..." that only passes values.
+// Not counted: <style> and <script> that hold only a build-time placeholder, such as
+// {{ $css.Content }} (Hugo) or /*%%TEMPLATE_CSS%%*/: a build step copies a separate
+// file in. Also not counted: style="--x: ..." that only passes values.
 // The template part is written as a string, so the brace counter of RC-1 does not count it.
-const onlyTemplate = (tag) => `(?!\\s*\\{\\{[^\\n]*?\\}\\}\\s*</${tag}>)`;
+const placeholder = "\\{\\{[^\\n]*?\\}\\}|/\\*\\s*%%\\w+%%\\s*\\*/|%%\\w+%%";
+const onlyTemplate = (tag) => `(?!\\s*(${placeholder})\\s*</${tag}>)`;
 const inlinePatterns = [
   new RegExp(`<style[^>]*>${onlyTemplate("style")}`, "gi"), /\sstyle\s*=\s*["'](?!\s*--)/gi,
   new RegExp(`<script\\b(?![^>]*\\b(src=|type=["']application/(ld\\+)?json))[^>]*>${onlyTemplate("script")}`, "gi"),
@@ -126,6 +128,17 @@ const isTextCatalog = (path) => /(^|[\/_.-])(i18n|l10n|locale|locales|translatio
 const codeOnly = (text, kinds) =>
   text.split(/\r?\n/).filter((line, index) => kinds[index] !== "comment").join("\n");
 
+// Signs that a line fills values in: ${x}, %s/%d, "..." + x, paste(), .format().
+const fillsIn = /\$\{|%[sd]|["'`]\s*\+|\+\s*["'`]|\bpaste0?\(|\.format\(/;
+
+// RC-5a: pasted assets. An <svg> tag on a line that fills in values is built from data
+// (a chart, guidelines section RC-5a) and is fine; path data and Base64 always count.
+function countAssets(text, type) {
+  if (type.markup) return countAll(text, assetPatterns.slice(2));
+  const pasted = text.split("\n").filter((line) => !fillsIn.test(line)).join("\n");
+  return countAll(pasted, assetPatterns.slice(0, 1)) + countAll(text, assetPatterns.slice(1));
+}
+
 // All measurements for one file.
 export function analyzeFile(path, text, type, limits) {
   const kinds = classifyLines(text, type);
@@ -139,7 +152,7 @@ export function analyzeFile(path, text, type, limits) {
     markup: Boolean(type.markup),
     barriers: type.markup ? countAll(text, barrierPatterns) : 0,
     // SVG in an HTML or SVG file is ordinary markup; in code it is a pasted asset.
-    assets: countAll(codeOnly(text, kinds), type.markup ? assetPatterns.slice(2) : assetPatterns),
+    assets: countAssets(codeOnly(text, kinds), type),
     // Long lines only count in code: markup and stylesheets wrap on their own.
     longLines: type.markup || type.style || isTextCatalog(path) ? 0 : countLongLines(text, limits.width),
     header: hasHeaderComment(text, kinds),

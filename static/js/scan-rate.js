@@ -24,7 +24,19 @@ function rateAccessibility(files) {
 }
 
 // One row per criterion: id, light, text key with values, and where to look.
-export function rateProject(files, limits) {
+// `readability` is the text of the project's READABILITY.md (or ""). A file named there
+// is an exception in the open (guidelines section 7): for RC-5 and RC-5a it is shown,
+// but does not count against the light.
+// Paragraphs and list items of READABILITY.md. A file counts as exception for a criterion
+// only where the same paragraph names both the file and the criterion (e.g. "RC-5a").
+const notedParagraphs = (text) => text.split(/\n\s*\n|\n(?=\s*[-*] )/);
+
+export function rateProject(files, limits, readability = "") {
+  const notes = notedParagraphs(readability);
+  const noted = (file, rule) => notes.some((note) => rule.test(note) && note.includes(file.path));
+  const inlineOk = (file) => noted(file, /RC-5(?!a)/);
+  const assetOk = (file) => noted(file, /RC-5a/);
+  const notedCount = (ok, pick) => files.filter((file) => ok(file) && pick(file) > 0).length;
   const total = files.length;
   const deep = files.filter((file) => file.nesting > limits.nesting);
   const short = files.filter((file) => file.codeLines <= limits.lines);
@@ -36,12 +48,14 @@ export function rateProject(files, limits) {
   const fnShare = percent(sum(files, (file) => file.functions.commented), functions);
   const longShare = percent(longLines, codeLines);
   // Shares instead of raw counts, so a big project is not judged harder than a small one.
-  const assetShare = percent(files.filter((file) => file.assets > 0).length, total);
-  const rc5aLight = assets === 0 && longShare <= 1 ? "g"
+  const assetFiles = files.filter((file) => !assetOk(file));
+  const assetShare = percent(assetFiles.filter((file) => file.assets > 0).length, total);
+  const countedAssets = sum(assetFiles, (file) => file.assets);
+  const rc5aLight = countedAssets === 0 && longShare <= 1 ? "g"
     : assetShare <= 5 && longShare <= 5 ? "y" : "r";
   const vague = sum(files, (f) => f.vagueNames);
   const vagueShare = percent(files.filter((f) => f.vagueNames > 0).length, total);
-  const pages = files.filter((f) => f.markup);
+  const pages = files.filter((f) => f.markup && !inlineOk(f));
   const inline = sum(files, (f) => f.inline);
   const inlineShare = pages.length ? percent(pages.filter((f) => f.inline > 0).length, pages.length) : 0;
   const rc6Light = headShare >= 90 && fnShare >= 70 ? "g"
@@ -58,8 +72,10 @@ export function rateProject(files, limits) {
     { id: "rc4", light: "w", values: {}, where: [] },
     { id: "rc5", light: lightBelow(inlineShare, 0, 10),
       values: { n: inline, hints: sum(files, (f) => f.htmlStrings) },
+      noted: notedCount(inlineOk, (f) => f.inline),
       where: worst(files, (f) => f.inline + f.htmlStrings) },
     { id: "rc5a", light: rc5aLight, values: { n: assets, long: longLines, width: limits.width },
+      noted: notedCount(assetOk, (f) => f.assets),
       where: worst(files, (f) => f.assets * 100 + f.longLines) },
     { id: "rc6", light: rc6Light,
       values: { head: headShare, fn: fnShare },

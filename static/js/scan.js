@@ -16,6 +16,10 @@ let lastResult = null;
 
 const setStatus = (text) => { byId("scan-status").textContent = text; };
 
+// Value column: the measured values, plus how many files READABILITY.md names as exception.
+const valueText = (row) => t(row.key ?? `v.${row.id}`, row.values)
+  + (row.noted ? ` ${t("v.noted", { n: row.noted })}` : "");
+
 // Draw the results table. Each cell carries its column name for the phone layout.
 function renderTable() {
   if (!lastResult) return;
@@ -26,7 +30,7 @@ function renderTable() {
     return `<tr><th scope="row" data-l="${head[0]}">RC-${row.id.slice(2)}</th>
       <td data-l="${head[1]}"><span class="light">
         <span class="dot ${row.light}"></span>${t(`light.${row.light}`)}</span></td>
-      <td data-l="${head[2]}">${escapeHtml(t(row.key ?? `v.${row.id}`, row.values))}</td>
+      <td data-l="${head[2]}">${escapeHtml(valueText(row))}</td>
       <td data-l="${head[3]}">${where}</td></tr>`;
   }).join("");
   byId("scan-result").innerHTML = `<table><caption>${t("res.caption")}</caption>
@@ -40,7 +44,9 @@ async function checkGlassbox(entries, source) {
   const meta = metaEntries(entries);
   const texts = await readAll(meta, () => {});
   const metaFiles = meta.map((entry, i) => ({ path: entry.path, text: texts[i] }));
-  return glassboxEvidence(entries.map((entry) => entry.path), metaFiles, source);
+  const readability = metaFiles.find((file) => /(^|\/)READABILITY[^/]*$/i.test(file.path));
+  return { evidence: glassboxEvidence(entries.map((entry) => entry.path), metaFiles, source),
+    readability: readability?.text ?? "" };
 }
 
 // Run the whole check for one source: pick files, read, measure, rate, show.
@@ -58,8 +64,8 @@ async function run(getEntries, sourceName, source) {
     const limits = readLimits();
     const results = files.map((file, i) =>
       analyzeFile(file.path, texts[i], typeOf(file.path), limits));
-    const glassbox = await checkGlassbox(entries, source);
-    lastResult = { rows: rateProject(results, limits), limits, glassbox };
+    const { evidence: glassbox, readability } = await checkGlassbox(entries, source);
+    lastResult = { rows: rateProject(results, limits, readability), limits, glassbox };
     renderTable();
     applyAnswers(answersFrom(lastResult.rows, results));
     const done = t("scan.done", { n: files.length, source: sourceName, tests });

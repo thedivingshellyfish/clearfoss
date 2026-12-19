@@ -3,7 +3,7 @@
 // Pure functions: a machine sees only whether evidence is there, not whether it is true.
 
 // Project files that usually hold the evidence, at the top level or one folder down.
-const metaWords = "README|AI_DISCLOSURE|GLASSBOX|CITATION|LICEN[CS]E|COPYING"
+const metaWords = "README|READABILITY|AI_DISCLOSURE|GLASSBOX|CITATION|LICEN[CS]E|COPYING"
   + "|PRIVACY|IMPRINT|IMPRESSUM";
 const metaName = new RegExp(`(^|/)(${metaWords})[^/]*$`, "i");
 
