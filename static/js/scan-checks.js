@@ -10,15 +10,32 @@ const countAll = (text, patterns) =>
 const stripStrings = (line) =>
   line.replace(/(["'`])(?:\\.|(?!\1).)*\1/g, "").replace(/\/\/.*$/, "");
 
-// Brace languages: deepest { } level, minus one for the function itself.
+// Words before "(...)" that start a block, not a function: if (x) { ... }.
+const blockWords = new Set(["if", "for", "while", "switch", "catch", "with", "repeat"]);
+
+// Does the brace at this point open a function body? "function (a) {", "(a) => {",
+// or a method "name(a) {". The name before the brackets was kept in `callee`.
+const opensFunction = (before, callee) =>
+  /=>\s*$/.test(before) || (/\)\s*$/.test(before) && callee !== null && !blockWords.has(callee));
+
+// Brace languages: deepest { } level inside one function. A function inside a
+// function (a callback, a Shiny module) starts counting again from zero.
 function braceDepth(lines) {
-  let depth = 0, deepest = 0;
-  // Character by character, so "{ a(); }" on one line still counts as one level deeper.
-  for (const char of lines.map(stripStrings).join("")) {
-    depth += char === "{" ? 1 : char === "}" ? -1 : 0;
-    deepest = Math.max(deepest, depth);
+  const braces = [], parens = [];
+  let text = "", lastCallee = null, deepest = 0;
+  for (const char of lines.map(stripStrings).join("\n")) {
+    if (char === "(") parens.push(text.match(/([A-Za-z_$][\w$.]*)\s*$/)?.[1] ?? "");
+    if (char === ")") lastCallee = parens.pop() ?? null;
+    if (char === "{") {
+      braces.push(opensFunction(text.slice(-200), lastCallee));
+      const sinceFunction = braces.length - 1 - braces.lastIndexOf(true);
+      deepest = Math.max(deepest, braces.lastIndexOf(true) >= 0 ? sinceFunction : sinceFunction - 1);
+    }
+    if (char === "}") braces.pop();
+    if (/\S/.test(char) && char !== ")") lastCallee = null;
+    text += char;
   }
-  return Math.max(0, deepest - 1);
+  return Math.max(0, deepest);
 }
 
 // Python: how many if/for/while/with/try blocks sit inside each other within one def.
@@ -49,18 +66,24 @@ function nestingDepth(text, kinds, type) {
   return 0;
 }
 
-// RC-2: names that say nothing, such as tmp, data2, proc2.
+// RC-2: names that say nothing, such as tmp, data2, proc2. ("bar" is left out:
+// a nav bar or action bar is a clear name.)
 // "tmp" for a temporary file or folder (tempfile, mktemp) is a clear name and is not counted.
-const vagueWords = "tmp\\d*|temp\\d*|foo|bar|baz|data\\d+|proc\\d+|func\\d+|stuff";
+const vagueWords = "tmp\\d*|temp\\d*|foo|baz|data\\d+|proc\\d+|func\\d+|stuff";
 const vagueNames = [
   new RegExp(`\\b(?:let|const|var|def|function)\\s+(${vagueWords})\\b`, "g"),
   new RegExp(`^\\s*(${vagueWords})\\s*(<-|=)(?![=]|[^\\n]*(tempfile|mktemp|TemporaryDirectory|tempdir))`, "gm"),
 ];
 
 // RC-5: inline CSS and JavaScript in HTML (automatic), HTML inside code strings (hint only).
+// Not counted: <style>{{ ... }}</style> and <script>{{ ... }}</script>, where a template
+// copies a separate file in at build time, and style="--x: ..." that only passes values.
+// The template part is written as a string, so the brace counter of RC-1 does not count it.
+const onlyTemplate = (tag) => `(?!\\s*\\{\\{[^\\n]*?\\}\\}\\s*</${tag}>)`;
 const inlinePatterns = [
-  /<style[\s>]/gi, /\sstyle\s*=\s*["']/gi,
-  /<script\b(?![^>]*\b(src=|type=["']application\/(ld\+)?json))[^>]*>/gi, /\son[a-z]+\s*=\s*["']/gi,
+  new RegExp(`<style[^>]*>${onlyTemplate("style")}`, "gi"), /\sstyle\s*=\s*["'](?!\s*--)/gi,
+  new RegExp(`<script\\b(?![^>]*\\b(src=|type=["']application/(ld\\+)?json))[^>]*>${onlyTemplate("script")}`, "gi"),
+  /\son[a-z]+\s*=\s*["']/gi,
 ];
 const htmlInStrings = [/["'`]\s*<(div|span|p|a|b|ul|li|table|tr|td|h[1-6]|button|img)\b/gi];
 
@@ -96,6 +119,9 @@ function functionComments(text, kinds) {
   return { total: starts.length, commented };
 }
 
+// Translation and text catalogs hold UI texts on purpose, whatever their file type.
+const isTextCatalog = (path) => /(^|[\/_.-])(i18n|l10n|locale|locales|translations?|catalog)([\/_.-]|$)/i.test(path);
+
 // All measurements for one file.
 export function analyzeFile(path, text, type, limits) {
   const kinds = classifyLines(text, type);
@@ -105,13 +131,13 @@ export function analyzeFile(path, text, type, limits) {
     nesting: nestingDepth(text, kinds, type),
     vagueNames: countAll(text, vagueNames),
     inline: type.markup ? countAll(text, inlinePatterns) : 0,
-    htmlStrings: type.markup ? 0 : countAll(text, htmlInStrings),
+    htmlStrings: type.markup || isTextCatalog(path) ? 0 : countAll(text, htmlInStrings),
     markup: Boolean(type.markup),
     barriers: type.markup ? countAll(text, barrierPatterns) : 0,
     // SVG in an HTML or SVG file is ordinary markup; in code it is a pasted asset.
     assets: countAll(text, type.markup ? assetPatterns.slice(2) : assetPatterns),
     // Long lines only count in code: markup and stylesheets wrap on their own.
-    longLines: type.markup || type.style ? 0 : countLongLines(text, limits.width),
+    longLines: type.markup || type.style || isTextCatalog(path) ? 0 : countLongLines(text, limits.width),
     header: hasHeaderComment(text, kinds),
     functions: functionComments(text, kinds),
   };
