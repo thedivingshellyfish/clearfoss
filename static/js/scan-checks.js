@@ -128,14 +128,19 @@ const isTextCatalog = (path) => /(^|[\/_.-])(i18n|l10n|locale|locales|translatio
 const codeOnly = (text, kinds) =>
   text.split(/\r?\n/).filter((line, index) => kinds[index] !== "comment").join("\n");
 
-// Signs that a line fills values in: ${x}, %s/%d, "..." + x, paste(), .format().
-const fillsIn = /\$\{|%[sd]|["'`]\s*\+|\+\s*["'`]|\bpaste0?\(|\.format\(/;
+// Signs that a line fills values in: ${x}, %s/%d, "..." + x, paste(), .format(), f"...".
+const fillsIn = /\$\{|%[sd]|["'`]\s*\+|\+\s*["'`]|\bpaste0?\(|\.format\(|\bf["']/;
+// Shapes drawn on the same line as the <svg> tag. Without them the tag only wraps
+// a drawing that lives elsewhere (for example a file that was read in).
+const drawsShape = /<(path|circle|rect|polygon|polyline|ellipse|line|g)\b/;
 
-// RC-5a: pasted assets. An <svg> tag on a line that fills in values is built from data
-// (a chart, guidelines section RC-5a) and is fine; path data and Base64 always count.
+// RC-5a: pasted assets. An <svg> tag counts when it holds a drawing and does not fill
+// in values (a chart built from data is fine, guidelines section RC-5a).
+// Path data and Base64 always count.
 function countAssets(text, type) {
   if (type.markup) return countAll(text, assetPatterns.slice(2));
-  const pasted = text.split("\n").filter((line) => !fillsIn.test(line)).join("\n");
+  const pasted = text.split("\n")
+    .filter((line) => drawsShape.test(line) && !fillsIn.test(line)).join("\n");
   return countAll(pasted, assetPatterns.slice(0, 1)) + countAll(text, assetPatterns.slice(1));
 }
 
