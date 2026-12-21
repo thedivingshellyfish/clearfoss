@@ -1,6 +1,6 @@
 /* ClearFOSS :: check.css -- look of the automatic check, the results table and the quiz. */
 
-.scan { display: grid; gap: 12px; background: var(--bg); border-radius: 12px; padding: 22px;
+.scan { display: grid; gap: 12px; background: var(--card); border-radius: 12px; padding: 22px;
   margin-bottom: 28px; }
 .scan h3 { margin: 0; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -19,12 +19,12 @@ td code { font-size: 13px; }
 
 /* Quick check: one fieldset per question with its answers. */
 .quiz { display: grid; gap: 10px; }
-.q { display: grid; gap: 6px; padding: 12px 14px; border-radius: 10px; background: var(--bg); }
+.q { display: grid; gap: 6px; padding: 12px 14px; border-radius: 10px; background: var(--card); }
 .q legend { font-weight: 400; margin: 0; padding: 0; float: left; width: 100%; }
 .q div { display: flex; flex-wrap: wrap; gap: 6px 16px; clear: both; }
 .q label { display: flex; gap: 6px; align-items: center; font-weight: 400; min-height: 32px; }
 .quiz input { min-height: auto; width: 20px; height: 20px; margin: 0; }
-.result { position: sticky; top: 90px; background: var(--bg); border-radius: 12px; padding: 22px;
+.result { position: sticky; top: 90px; background: var(--card); border-radius: 12px; padding: 22px;
   border-top: 6px solid var(--teal); }
 .lights { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 6px; }
 .lights li { display: flex; gap: 10px; align-items: center; font-size: 15px; }
@@ -42,8 +42,8 @@ td code { font-size: 13px; }
   table { font-size: 14px; }
   thead { display: none; }
   tr { display: grid; padding-block: 10px; border-bottom: 1px solid var(--line); }
-  td { display: flow-root; border: 0; padding: 3px 0 3px 7.5em; }
-  td::before { content: attr(data-l); float: left; width: 7em; margin-left: -7.5em;
+  th, td { display: flow-root; border: 0; padding: 3px 0 3px 7.5em; }
+  td::before, th::before { content: attr(data-l); float: left; width: 7em; margin-left: -7.5em;
     font-weight: 700; }
 }
 

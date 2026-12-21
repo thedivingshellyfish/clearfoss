@@ -15,7 +15,7 @@
   text-decoration: none; }
 .brand b { color: #6ccfd6; }
 .top nav { display: flex; gap: 4px; }
-.top nav a { color: #fff; text-decoration: none; padding: 10px 12px; border-radius: 6px;
+.top nav a { flex: none; color: #fff; text-decoration: none; padding: 10px 12px; border-radius: 6px;
   white-space: nowrap; }
 .top nav a:hover { background: rgb(255 255 255 / .12); }
 .top nav a[aria-current=page] { text-decoration: underline 2px; text-underline-offset: 6px; }

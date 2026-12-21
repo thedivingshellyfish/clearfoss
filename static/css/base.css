@@ -46,7 +46,9 @@ h3 { font-size: 22px; }
   padding-block: clamp(32px, 5vw, 72px);
   padding-inline: max(5vw, 16px, calc((100% - 1240px) / 2));
 }
-.alt { background: var(--alt); }
+/* Cards take the other band colour, so they stand out on both kinds of band. */
+.band { --card: var(--alt); }
+.alt { background: var(--alt); --card: var(--bg); }
 
 a { color: var(--teal); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
