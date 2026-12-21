@@ -18,9 +18,14 @@ wants to learn. Eight criteria (RC-1 to RC-7, with RC-5a) work three ways:
 The website lets you try all three: build your system prompt, make a
 README badge, and check a GitHub repository or a folder on your computer.
 
-ClearFOSS covers readability and accessibility. For transparency, licences, AI
-disclosure and privacy it works together with
-[Glass Box](https://thedivingshellyfish.github.io/glassbox/criteria/).
+ClearFOSS covers readability and accessibility. It is one of three sister projects,
+each asking one question of free software built with AI:
+
+| Project | Question |
+|---|---|
+| [Glass Box](https://thedivingshellyfish.github.io/glassbox/) | Can I look inside? (transparency, licences, AI disclosure, privacy) |
+| **ClearFOSS** | Can I understand what I see? (readable code) |
+| [ValidFOSS](https://thedivingshellyfish.github.io/validfoss/) | Can I rely on it, now and later? (tests, sources, human review) |
 
 ## Try it
 
@@ -68,10 +73,10 @@ It needs a connection: there is no offline mode.
 | `hugo.toml` | website settings: languages, menus |
 | `content/en/`, `content/de/` | the pages as Markdown, including the guidelines |
 | `layouts/` | page templates (Hugo); header and footer exist only once |
-| `data/` | interface texts in English and German, criteria, quiz, demo code |
+| `data/` | interface texts in English and German, criteria, quiz, demo code, the four ideas of readable code (`steps.json`) and the sister projects (`family.json`) |
 | `static/css/`, `static/js/` | look and behaviour of the website (no frameworks) |
-| `static/templates/` | templates for the system prompt and READABILITY.md |
-| `static/img/`, `static/fonts/`, `brand/` | logo, badges, app icons, fonts, brand preview |
+| `static/templates/` | templates for the system prompt, READABILITY.md, the Glass Box rules and the ValidFOSS notes |
+| `static/img/`, `static/fonts/`, `brand/` | logo, badges, logos of the sister projects (`img/family/`), app icons, fonts, brand preview |
 | `static/site.webmanifest` | name, colours and icons for installing the site as a web app |
 | `tools/setup_hugo.sh` | downloads the pinned Hugo version, checked by SHA-256 |
 | `READABILITY.md` | this project's own ClearFOSS values and exceptions |

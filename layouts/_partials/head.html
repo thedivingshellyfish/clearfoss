@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#0b4f55" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#072a2e" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-title" content="ClearFOSS">
-{{- range slice "fonts" "base" "parts" "check" "page" }}
+{{- range slice "fonts" "base" "parts" "check" "page" "family" }}
 <link rel="stylesheet" href="{{ printf "css/%s.css" . | relURL }}">
 {{- end }}
 <script src="{{ "js/theme.js" | relURL }}"></script>

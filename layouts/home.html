@@ -1,5 +1,6 @@
 {{- /* ClearFOSS :: home.html -- the start page, everything on one page: claim and example
-  code, the eight criteria, and the three tools (AI prompt, badge, check). */ -}}
+  code, what readable means, the three sister projects, the eight criteria, and the three
+  tools (AI prompt, badge, check). Bands alternate between plain and .alt. */ -}}
 {{ define "main" }}
 <section id="start" class="hero band" aria-labelledby="hero-title">
   <div class="intro">
@@ -13,8 +14,10 @@
   </div>
   {{ partial "demo.html" . }}
 </section>
+{{ partial "steps.html" . }}
+{{ partial "pillars.html" . }}
 
-<section id="criteria" class="band" aria-labelledby="crit-title">
+<section id="criteria" class="band alt" aria-labelledby="crit-title">
   <h2 id="crit-title">{{ partial "t" "crit.title" }}</h2>
   <p class="lead">{{ partial "t" "crit.lead" }}</p>
   {{ partial "criteria.html" . }}

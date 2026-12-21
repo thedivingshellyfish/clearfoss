@@ -1,0 +1,27 @@
+/* ClearFOSS :: family.css -- look of the sister projects, the four ideas of readable code
+   and the first step per criterion. Same look as in ValidFOSS and Glass Box. */
+
+/* Three cards side by side; on phones one below the other. */
+.pillars { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.pillars li { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px;
+  padding: 22px; display: grid; gap: 6px; align-content: start; }
+.pillars img { border-radius: 14px; }
+.pillars h3 { margin: 8px 0 0; }
+.pillars p { margin: 0; }
+.pillars .ask { font-weight: 700; color: var(--teal); font-size: 19px; }
+/* The current project: thicker frame in the accent colour. */
+.pillars .here { border: 3px solid var(--accent); }
+.pillars .here .small { font-weight: 700; }
+
+/* "What does readable mean?": four numbered tiles. */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.steps li { background: var(--card); border-radius: 12px; padding: 18px 20px;
+  border-top: 6px solid var(--teal); display: grid; gap: 6px; align-content: start; }
+.steps h3 { margin: 0; }
+.steps p { margin: 0; }
+.steps .rc { font-size: 14px; color: var(--muted); font-weight: 700; }
+
+/* First step under each criterion. */
+.crit-detail .start { border-left: 4px solid var(--accent); padding-left: 12px; }

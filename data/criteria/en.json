@@ -5,7 +5,8 @@
   "rec": "At most 3 nesting levels inside a function.",
   "why": "Every extra level is one more thing a reader must keep in mind. Return early and move conditions into well-named helpers.",
   "bad": "if user:\n    if user.active:\n        if user.lang:\n            show(user.lang)",
-  "good": "if not is_active_with_language(user):\n    return\nshow(user.lang)"
+  "good": "if not is_active_with_language(user):\n    return\nshow(user.lang)",
+  "start": "Find the function with the deepest indentation and flip its first condition: return early."
  },
  {
   "id": "RC-2",
@@ -13,7 +14,8 @@
   "rec": "The name says what a function does or what a value is.",
   "why": "Names from the subject area let newcomers guess what code does without reading every line. Short names are fine for loop counters.",
   "bad": "def proc2(tmp, x1):\n    data2 = tmp[x1]",
-  "good": "def count_coded_segments(segments, code_name):\n    user_language = settings[\"language\"]"
+  "good": "def count_coded_segments(segments, code_name):\n    user_language = settings[\"language\"]",
+  "start": "Rename three variables whose meaning you had to look up yourself."
  },
  {
   "id": "RC-3",
@@ -21,7 +23,8 @@
   "rec": "About 120 code lines per file; at least 75 % of files stay within.",
   "why": "A file should fit on a few screens. A few longer files are fine if the reason is written at the top.",
   "bad": "app.js            2 400 lines\n  (menus, export, charts, translations)",
-  "good": "# translations.R -- one long catalogue on purpose:\n# all UI texts in one place for translators."
+  "good": "# translations.R -- one long catalogue on purpose:\n# all UI texts in one place for translators.",
+  "start": "Run the automatic check below and split the longest file by topic."
  },
  {
   "id": "RC-4",
@@ -29,7 +32,8 @@
   "rec": "One task per function, one topic per file.",
   "why": "Small parts are easier to test and to change. But one file per tiny function forces readers to jump around.",
   "bad": "def load_and_clean_and_plot(path):\n    ...  # 90 lines, three jobs",
-  "good": "segments = load_segments(path)\nsegments = remove_empty(segments)\nplot_code_counts(segments)"
+  "good": "segments = load_segments(path)\nsegments = remove_empty(segments)\nplot_code_counts(segments)",
+  "start": "Take one function with “and” in its name and make two of it."
  },
  {
   "id": "RC-5",
@@ -37,7 +41,8 @@
   "rec": "No inline CSS or JavaScript in HTML, no HTML or CSS as strings in code.",
   "why": "HTML for content, CSS for appearance, JavaScript for behaviour. Readers find each thing where they expect it.",
   "bad": "<button onclick=\"save()\"\n  style=\"color:red\">Save</button>",
-  "good": "<button id=\"save\">Save</button>\n<!-- look: style.css, behaviour: save.js -->"
+  "good": "<button id=\"save\">Save</button>\n<!-- look: style.css, behaviour: save.js -->",
+  "start": "Search for style=\" and onclick=\" and move them into CSS and JavaScript files."
  },
  {
   "id": "RC-5a",
@@ -45,7 +50,8 @@
   "rec": "SVG, Base64, HTML, SQL, UI texts and data live in their own files.",
   "why": "Long strings hide the logic and make lines unreadable. Markup built from data, like a chart, is fine.",
   "bad": "icon = '<svg><path d=\"M12 3 L4 9 L4 21 L20 21 ...\"/></svg>'",
-  "good": "icon = read_file(\"img/home.svg\")"
+  "good": "icon = read_file(\"img/home.svg\")",
+  "start": "Put all interface texts into a file of their own, for example texts/en.json."
  },
  {
   "id": "RC-6",
@@ -53,7 +59,8 @@
   "rec": "Every file and function has a short comment; hard parts explain why.",
   "why": "Comments are for people without the author's head. Short sentences, little jargon, and update them with the code.",
   "bad": "x = x * 0.5  # multiply",
-  "good": "# Halve the weight: two coders saw this segment,\n# so each vote counts half (see methods.md)."
+  "good": "# Halve the weight: two coders saw this segment,\n# so each vote counts half (see methods.md).",
+  "start": "Give every file a header line: project :: file -- purpose."
  },
  {
   "id": "RC-7",
@@ -61,6 +68,7 @@
   "rec": "User interfaces meet WCAG 2.0 level AA.",
   "why": "Open software should be usable by everyone: with a keyboard, a screen reader or low vision. Only applies if the project has a user interface.",
   "bad": "<img src=\"chart.png\">\n<div onclick=\"save()\">Save</div>\n<p style=\"color:#aaa\">Hint</p>",
-  "good": "<img src=\"chart.png\" alt=\"Codes per document\">\n<button id=\"save\">Save</button>\n<!-- text contrast at least 4.5:1 -->"
+  "good": "<img src=\"chart.png\" alt=\"Codes per document\">\n<button id=\"save\">Save</button>\n<!-- text contrast at least 4.5:1 -->",
+  "start": "Use your interface with the keyboard alone for five minutes and run axe once."
  }
 ]
