@@ -1,4 +1,5 @@
-// ClearFOSS :: prompt.js -- builds the AI system prompt and READABILITY.md from the form.
+// ClearFOSS :: prompt.js -- builds the AI system prompt and READABILITY.md from the form,
+// with the optional Glass Box rules and notes on the sister project ValidFOSS.
 import { byId, fillTemplate, loadText, pressOnly, wireCopy } from "./util.js";
 import { t, currentLanguage } from "./i18n.js";
 
@@ -21,23 +22,26 @@ export function readLimits() {
   };
 }
 
-// Load both templates in the current language.
+// Load all templates in the current language.
 async function loadTemplates() {
   const language = currentLanguage();
   templates = {
     prompt: await loadText(`templates/prompt.${language}.txt`),
     readme: await loadText(`templates/readability.${language}.txt`),
     glassbox: await loadText(`templates/glassbox.${language}.txt`),
+    family: await loadText(`templates/family.${language}.txt`),
   };
 }
 
 // Fill the chosen template and say where the result should be saved.
 function render() {
   const values = readLimits();
-  // The Glass Box rules are optional and only part of the system prompt.
-  const addGlassBox = shown === "prompt" && byId("p-glassbox").checked;
+  // The Glass Box rules and the ValidFOSS notes are optional and only part of the prompt.
+  const isPrompt = shown === "prompt";
+  const addGlassBox = isPrompt && byId("p-glassbox").checked;
+  const addFamily = isPrompt && byId("p-family").checked;
   byId("prompt-text").textContent = fillTemplate(templates[shown], values)
-    + (addGlassBox ? templates.glassbox : "");
+    + (addGlassBox ? templates.glassbox : "") + (addFamily ? templates.family : "");
   byId("prompt-hint").textContent = shown === "prompt"
     ? t("hint.prompt", { target: values.target }) : t("hint.readme");
 }

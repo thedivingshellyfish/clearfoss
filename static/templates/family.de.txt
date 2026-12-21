@@ -1,0 +1,10 @@
+
+Folge auch dem Schwesterprojekt ValidFOSS (prüfbarer Code):
+https://thedivingshellyfish.github.io/validfoss/
+- Schreib auf, wofür die Software ist, für wen, und was sie nicht tut.
+- Teste die wichtigsten Funktionen. Das erwartete Ergebnis kommt von außerhalb
+  des Codes: eine Rechnung per Hand, ein Lehrbuch, andere Software.
+- Lass die Tests bei jeder Änderung von selbst laufen.
+- Ändere nie einen Test, nur damit er besteht. Ein Mensch liest jede Änderung,
+  die mit KI entstand, bevor sie übernommen wird.
+- Tests sind auch Code: lesbar, ein Verhalten pro Test.

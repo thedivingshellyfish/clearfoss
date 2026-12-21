@@ -1,5 +1,5 @@
 {{- /* ClearFOSS :: tools/prompt.html -- form for the AI system prompt and READABILITY.md. */ -}}
-<section id="prompt" class="band alt" aria-labelledby="prompt-title">
+<section id="prompt" class="band" aria-labelledby="prompt-title">
   <h2 id="prompt-title">{{ partial "t" "prompt.title" }}</h2>
   <p class="lead">{{ partial "t" "prompt.lead" }}</p>
   <div class="tool">
@@ -28,6 +28,8 @@
       </label>
       <label class="check"><input type="checkbox" id="p-glassbox" checked>
         <span>{{ partial "t" "p.glassbox" }}</span></label>
+      <label class="check"><input type="checkbox" id="p-family" checked>
+        <span>{{ partial "t" "p.family" }}</span></label>
       <p class="small">{{ partial "t" "p.example" }}</p>
     </form>
     <div class="out">

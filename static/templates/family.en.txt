@@ -1,0 +1,10 @@
+
+Also follow the sister project ValidFOSS (checkable code):
+https://thedivingshellyfish.github.io/validfoss/
+- Write down what the software is for, for whom, and what it does not do.
+- Test the most important functions. The expected result comes from outside
+  the code: a calculation by hand, a textbook, other software.
+- Let the tests run by themselves on every change.
+- Never change a test only to make it pass. A person reads every change that
+  was made with AI before it is merged.
+- Tests are code too: readable, one behaviour per test.
