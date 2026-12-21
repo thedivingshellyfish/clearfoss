@@ -5,7 +5,8 @@
   "rec": "Höchstens 3 Verschachtelungsebenen in einer Funktion.",
   "why": "Jede weitere Ebene ist eine Sache mehr, die man im Kopf behalten muss. Früh zurückkehren und Bedingungen in gut benannte Hilfsfunktionen auslagern.",
   "bad": "if user:\n    if user.active:\n        if user.lang:\n            show(user.lang)",
-  "good": "if not is_active_with_language(user):\n    return\nshow(user.lang)"
+  "good": "if not is_active_with_language(user):\n    return\nshow(user.lang)",
+  "start": "Such die Funktion mit den tiefsten Einrückungen und dreh ihre erste Bedingung um: früh zurückkehren."
  },
  {
   "id": "RC-2",
@@ -13,7 +14,8 @@
   "rec": "Der Name sagt, was eine Funktion tut oder was ein Wert ist.",
   "why": "Namen aus dem Fachgebiet lassen Neue erraten, was Code tut, ohne jede Zeile zu lesen. Kurze Namen sind für Schleifenzähler in Ordnung.",
   "bad": "def proc2(tmp, x1):\n    data2 = tmp[x1]",
-  "good": "def count_coded_segments(segments, code_name):\n    user_language = settings[\"language\"]"
+  "good": "def count_coded_segments(segments, code_name):\n    user_language = settings[\"language\"]",
+  "start": "Benenne drei Variablen um, deren Bedeutung du selbst erst nachschlagen musstest."
  },
  {
   "id": "RC-3",
@@ -21,7 +23,8 @@
   "rec": "Etwa 120 Codezeilen pro Datei; mindestens 75 % der Dateien bleiben darunter.",
   "why": "Eine Datei sollte auf wenige Bildschirme passen. Einige längere Dateien sind in Ordnung, wenn der Grund oben steht.",
   "bad": "app.js            2 400 Zeilen\n  (Menüs, Export, Grafiken, Übersetzungen)",
-  "good": "# translations.R -- absichtlich ein langer Katalog:\n# alle Oberflächentexte an einem Ort für Übersetzende."
+  "good": "# translations.R -- absichtlich ein langer Katalog:\n# alle Oberflächentexte an einem Ort für Übersetzende.",
+  "start": "Lass die automatische Prüfung unten laufen und teile die längste Datei nach Themen auf."
  },
  {
   "id": "RC-4",
@@ -29,7 +32,8 @@
   "rec": "Eine Aufgabe pro Funktion, ein Thema pro Datei.",
   "why": "Kleine Teile lassen sich leichter testen und ändern. Aber eine Datei für jede winzige Funktion zwingt zum ständigen Springen.",
   "bad": "def load_and_clean_and_plot(path):\n    ...  # 90 Zeilen, drei Aufgaben",
-  "good": "segments = load_segments(path)\nsegments = remove_empty(segments)\nplot_code_counts(segments)"
+  "good": "segments = load_segments(path)\nsegments = remove_empty(segments)\nplot_code_counts(segments)",
+  "start": "Nimm eine Funktion mit „und“ im Namen und mach zwei daraus."
  },
  {
   "id": "RC-5",
@@ -37,7 +41,8 @@
   "rec": "Kein Inline-CSS oder -JavaScript in HTML, kein HTML oder CSS als String im Code.",
   "why": "HTML für Inhalt, CSS für Aussehen, JavaScript für Verhalten. So findet man alles dort, wo man es erwartet.",
   "bad": "<button onclick=\"save()\"\n  style=\"color:red\">Speichern</button>",
-  "good": "<button id=\"save\">Speichern</button>\n<!-- Aussehen: style.css, Verhalten: save.js -->"
+  "good": "<button id=\"save\">Speichern</button>\n<!-- Aussehen: style.css, Verhalten: save.js -->",
+  "start": "Suche nach style=\" und onclick=\" und zieh sie in CSS- und JavaScript-Dateien um."
  },
  {
   "id": "RC-5a",
@@ -45,7 +50,8 @@
   "rec": "SVG, Base64, HTML, SQL, Oberflächentexte und Daten liegen in eigenen Dateien.",
   "why": "Lange Strings verstecken die Logik und machen Zeilen unlesbar. Markup, das aus Daten gebaut wird, etwa eine Grafik, ist in Ordnung.",
   "bad": "icon = '<svg><path d=\"M12 3 L4 9 L4 21 L20 21 ...\"/></svg>'",
-  "good": "icon = read_file(\"img/home.svg\")"
+  "good": "icon = read_file(\"img/home.svg\")",
+  "start": "Leg alle Oberflächentexte in eine eigene Datei, zum Beispiel texts/de.json."
  },
  {
   "id": "RC-6",
@@ -53,7 +59,8 @@
   "rec": "Jede Datei und Funktion hat einen kurzen Kommentar; schwierige Stellen erklären das Warum.",
   "why": "Kommentare sind für Menschen, die nicht im Kopf der Autorin stecken. Kurze Sätze, wenig Fachsprache, und mit dem Code mitpflegen.",
   "bad": "x = x * 0.5  # multiplizieren",
-  "good": "# Gewicht halbieren: Zwei Codierende haben das Segment\n# gesehen, also zählt jede Stimme halb (siehe methods.md)."
+  "good": "# Gewicht halbieren: Zwei Codierende haben das Segment\n# gesehen, also zählt jede Stimme halb (siehe methods.md).",
+  "start": "Gib jeder Datei eine Kopfzeile: Projekt :: Datei -- Zweck."
  },
  {
   "id": "RC-7",
@@ -61,6 +68,7 @@
   "rec": "Oberflächen erfüllen WCAG 2.0 Stufe AA.",
   "why": "Offene Software soll für alle nutzbar sein: mit Tastatur, Screenreader oder bei Sehschwäche. Gilt nur, wenn das Projekt eine Oberfläche hat.",
   "bad": "<img src=\"chart.png\">\n<div onclick=\"save()\">Speichern</div>\n<p style=\"color:#aaa\">Hinweis</p>",
-  "good": "<img src=\"chart.png\" alt=\"Codes pro Dokument\">\n<button id=\"save\">Speichern</button>\n<!-- Textkontrast mindestens 4,5:1 -->"
+  "good": "<img src=\"chart.png\" alt=\"Codes pro Dokument\">\n<button id=\"save\">Speichern</button>\n<!-- Textkontrast mindestens 4,5:1 -->",
+  "start": "Bediene deine Oberfläche fünf Minuten nur mit der Tastatur und lass einmal axe laufen."
  }
 ]
